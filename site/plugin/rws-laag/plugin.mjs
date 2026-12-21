@@ -1,5 +1,5 @@
 /*
- * rws-laag 0.3.17
+ * rws-laag 0.3.18
  * AvNav-plugin: verwachte stroming en actuele diepte (RWS DCSM-FM via het loket) als laag op de kaart,
  * met een eigen tijdbalk. Proof of concept volgens FO RWS-laag v0.17.
  * Niet voor navigatie.
@@ -110,7 +110,7 @@ class Loket {
                 const kop = Object.assign({}, opties.headers || {});
                 if (opties.method === 'POST' && (this.inst.sleutel || '').trim()) kop['X-Sleutel'] = this.inst.sleutel.trim();
                 const r = await fetch(adres + pad, {...opties, headers: kop, signal: ctl.signal});
-                if (r.status === 401) throw new Error('access key missing or wrong; enter it under RWS ⚙');
+                if (r.status === 401) throw Object.assign(new Error('access key missing or wrong; enter it under RWS ⚙'), {sleutelFout: true});
                 if (r.status === 429) throw new Error('too many requests, try again in a minute');
                 if (!r.ok && r.status >= 500) throw new Error(`server ${r.status}`);
                 this.gebruikt = adres;
@@ -311,7 +311,7 @@ export default async (api) => {
                     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
                 });
             } catch (e) {
-                if (!/sleutel/.test(e.message)) throw e;
+                if (!e.sleutelFout) throw e;
                 sleutelFout = e.message;
             }
             const st2 = await vraagStatus().catch(() => undefined);
@@ -1019,7 +1019,7 @@ export default async (api) => {
         if (scherm === 'basis') {
             // eerste laag: bediening
             paneel.innerHTML = `
-          <div class="${CLS}PKop"><h3>RWS layer <span class="${CLS}Klein">0.3.17</span></h3><button name="instellingen" title="Settings">⚙</button></div>
+          <div class="${CLS}PKop"><h3>RWS layer <span class="${CLS}Klein">0.3.18</span></h3><button name="instellingen" title="Settings">⚙</button></div>
           <p class="${CLS}PStatus"></p>
           <div class="${CLS}Knoppen"><button name="ophalen">Fetch now</button><button name="sluit">Close</button></div>
           <label><input type="checkbox" data-wp="showCurrent" ${wp.showCurrent ? 'checked' : ''}> Current arrows</label>
@@ -1144,7 +1144,7 @@ export default async (api) => {
     pasBalkAan();
     await laadUitOpslag();
     herteken();
-    log('0.3.17 geladen');
+    log('0.3.18 geladen');
     // AvNav roept dit aan bij het bijwerken of verwijderen van de plugin
     return () => {
         timers.forEach(clearInterval);
