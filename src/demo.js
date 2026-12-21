@@ -1,6 +1,6 @@
 // Demo van de RWS-laag (PoC): opstart van het navigatiescherm.
 import {maakKaart} from './kaart.js';
-import {maakApi} from './pluginapi.js';
+import {maakApi, toast} from './pluginapi.js';
 
 // de kaarten; de eerste is de standaard (Leno, 21-12: PDOK)
 const KAARTEN = [
@@ -67,6 +67,19 @@ knop('NavActions', () => {
     cover.addEventListener('click', (ev) => { if (ev.target === cover) cover.remove(); });
     cover.querySelector('.DBCancel').addEventListener('click', () => cover.remove());
 });
+
+// Bevriezen (fase 6, Leno 21-12): knoppen die in de demo niets doen, bevriezen bij aanraken; na 2 s een melding,
+// na 5 s ontdooien ze langzaam. Werkende knoppen: zoomen, Charts, Tools en de knoppen van de plugins.
+const BEVRIES = {melding: 2000, ontdooi: 5000, toastDuur: 4000, tekst: 'Niet beschikbaar in de demo'};
+const WERKEND = ['ZoomIn', 'ZoomOut', 'NavSelectChart', 'NavActions', 'DBCancel', 'ahnwpToggle'];
+document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.buttonContainer.main .button, .MainActionDialog .listEntry');
+    if (!b || WERKEND.some(n => b.classList.contains(n)) || [...b.classList].some(c => c.startsWith('rws-laag-') || c.startsWith('autohide-'))) return;
+    if (b.classList.contains('bevroren')) return;
+    b.classList.remove('ontdooit'); b.classList.add('bevroren');
+    setTimeout(() => toast(BEVRIES.tekst, BEVRIES.toastDuur), BEVRIES.melding);
+    setTimeout(() => { b.classList.replace('bevroren', 'ontdooit'); setTimeout(() => b.classList.remove('ontdooit'), 3000); }, BEVRIES.ontdooi);
+}, true);
 
 // de drie plugins, elk met een eigen API zoals AvNav die per plugin maakt
 const plugins = [
