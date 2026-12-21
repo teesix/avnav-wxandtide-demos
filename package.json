@@ -1,0 +1,14 @@
+{
+  "name": "avnav-wxandtide-demos",
+  "private": true,
+  "description": "Demo van de RWS-laag in een nagebootst AvNav-navigatiescherm",
+  "scripts": {
+    "bouw": "python3 tools/maak-index.py && esbuild src/demo.js --bundle --format=esm --minify --outfile=site/demo.js"
+  },
+  "dependencies": {
+    "ol": "10.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
