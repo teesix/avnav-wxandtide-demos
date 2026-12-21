@@ -19,10 +19,14 @@ head="""<!DOCTYPE html>
 <link href="avnav/avnav-style.css" rel="stylesheet">
 <link href="plugin/rws-laag/plugin.css" rel="stylesheet">
 <link href="plugin/autohide/plugin.css" rel="stylesheet">
-<style>#kaart{position:absolute;inset:0}</style>
+<style>#kaart{position:absolute;inset:0}
+/* bronvermelding: één balkje onder het scherm (Leno, 21-12); het navigatiescherm eindigt erboven */
+#navpage{bottom:18px}
+#bronnen{position:fixed;left:0;right:0;bottom:0;height:18px;line-height:18px;font-size:11px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--avnav-main-color,#546e7a);color:#fff;z-index:5}
+#bronnen a{color:#fff}</style>
 </head>
 """
-open('site/index.html','w').write(head+'<body style="display:block">'+b+'\n<script type="module" src="demo.js"></script>\n</body></html>\n')
+open('site/index.html','w').write(head+'<body style="display:block">'+b+'\n<div id="bronnen"><span id="kaartBron"></span> · Scherm: AvNav (MIT) · Niet voor navigatie · <a href="licenties/">Bronnen en licenties</a></div>\n<script type="module" src="demo.js"></script>\n</body></html>\n')
 # AvNav AlarmWidget.tsx r. 145: zonder actieve alarmen tekent AvNav de widget niet
 s=open('site/index.html').read()
 s,n=re.subn(r'<div class="widget   Alarm alarmWidget">.*?<span class="value"> </span></div></div></div></div>','',s,count=1); assert n==1

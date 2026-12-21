@@ -71,12 +71,20 @@ export function maakKaart({doel, tegels, minzoom, maxzoom, midden, zoom}) {
     // AvNav mapholder.js changeZoom r. 1316 en clampZoom r. 946: zoomen per hele stap, binnen de grenzen
     function veranderZoom(stap) {
         const v = olmap.getView();
-        const z = Math.min(maxzoom, Math.max(minzoom, Math.round(v.getZoom()) + stap));
+        const z = Math.min(v.getMaxZoom(), Math.max(v.getMinZoom(), Math.round(v.getZoom()) + stap));
         v.setZoom(z);
     }
 
+    // andere kaart: zelfde midden, zoom binnen de grenzen van de nieuwe kaart
+    function zetKaart(k) {
+        laag.setSource(new XYZ({url: k.tegels, minZoom: k.minzoom, maxZoom: k.maxzoom}));
+        const v = olmap.getView();
+        v.setMinZoom(k.minzoom); v.setMaxZoom(k.maxzoom);
+        v.setZoom(Math.min(k.maxzoom, Math.max(k.minzoom, v.getZoom())));
+    }
+
     return {
-        olmap, drawing, veranderZoom,
+        olmap, drawing, veranderZoom, zetKaart,
         registreerKaartWidget: (naam, cb) => { if (cb) kaartWidgets.set(naam, cb); else kaartWidgets.delete(naam); },
         teken: () => olmap.render(),
         updateSize: () => olmap.updateSize(),
