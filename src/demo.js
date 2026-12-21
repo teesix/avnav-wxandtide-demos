@@ -85,9 +85,9 @@ document.addEventListener('click', (ev) => {
 // de drie plugins, elk met een eigen API zoals AvNav die per plugin maakt
 // derde kolom: wat de plugin bij de start in zijn opslag vindt; vierde kolom: afwijkende widget-instellingen
 const plugins = [
-    // tijdbalk bijna doorzichtig (standaard 15 %); strook van de verborgen tijdbalk onzichtbaar (standaard 60 %,
-    // lang drukken werkt nog); diepgang 0,6 m (standaard 1,5 m)
-    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}, weergave: {barTransparency: 90, stripTransparency: 100, draft: 0.6}}, {}],
+    // tijdbalk bijna doorzichtig (standaard 15 %); strook van de verborgen tijdbalk is standaard onzichtbaar (0.3.19);
+    // diepgang 0,6 m (standaard 1,5 m)
+    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}, weergave: {barTransparency: 90, draft: 0.6}}, {}],
     // schaalbalk 3x zo lang (standaard 180 px)
     ['scalebar-double-uom', 'plugin/scalebar/', {}, {maxWidth: 540}],
     ['autohide-nav-widget-panels', 'plugin/autohide/', {}, {}],

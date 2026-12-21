@@ -56,7 +56,7 @@ const WIDGET_PARAMS = {
     barLineWidth: {type: 'FLOAT', default: 1.5, list: [1, 4], displayName: 'time bar line width (px)', description: 'thickness of the hour ticks; day lines are twice as thick'},
     autoHide: {type: 'BOOLEAN', default: false, displayName: 'auto hide time bar', description: 'hide the time bar after a while without touching it; a long press on its place (light strip) brings it back, a short tap there works as usual on the map'},
     barAutoHide: {type: 'NUMBER', default: 30, list: [2, 600], displayName: 'auto hide after (s)', description: 'seconds without touching the time bar before it hides; switch auto hide on in the first RWS screen'},
-    stripTransparency: {type: 'NUMBER', default: 60, list: [0, 100], displayName: 'hidden time bar strip transparency (%)', description: 'the light strip left at the place of a hidden time bar; a long press on it brings the bar back. 100 = invisible, the long press still works'},
+    stripTransparency: {type: 'NUMBER', default: 100, list: [0, 100], displayName: 'hidden time bar strip transparency (%)', description: 'the light strip left at the place of a hidden time bar; a long press on it brings the bar back. 100 = invisible, the long press still works'},
     playSpeed: {type: 'SELECT', default: '30 min/s', list: ['15 min/s', '30 min/s', '1 h/s', '2 h/s'], displayName: 'playback speed', description: 'model time per real second; playback pauses while you move the map'},
 };
 const AUTO_MIN = 6, AUTO_MAX = 23; // nachtgrens van het loket (NACHT = 23-6)
@@ -711,7 +711,7 @@ export default async (api) => {
         if (wp.barSide === 'left') { balk.style.left = v.links + 'px'; balk.style.right = 'auto'; }
         else { balk.style.right = v.rechts + 'px'; balk.style.left = 'auto'; }
         for (const k of ['width', 'top', 'bottom', 'left', 'right']) terug.style[k] = balk.style[k];
-        terug.style.opacity = String(1 - (wp.stripTransparency ?? 60) / 100);
+        terug.style.opacity = String(1 - (wp.stripTransparency ?? 100) / 100);
         // het paneel aan de andere kant van de balk dan de knoppen
         if (wp.barSide === 'left') { paneel.style.left = (v.links + wp.barWidth + 8) + 'px'; paneel.style.right = 'auto'; }
         else { paneel.style.right = (v.rechts + wp.barWidth + 8) + 'px'; paneel.style.left = 'auto'; }
