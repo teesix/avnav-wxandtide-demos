@@ -5,7 +5,7 @@ import {maakApi} from './pluginapi.js';
 // de kaarten; de eerste is de standaard (Leno, 21-12: PDOK)
 const KAARTEN = [
     {naam: 'PDOK', tegels: 'kaart/pdok/{z}/{x}/{y}.jpg', minzoom: 12, maxzoom: 16,
-        bron: 'Kaart: PDOK'},
+        bron: 'Kaart: BRT Achtergrondkaart © Kadaster (via PDOK), CC BY 4.0, uitsnede'},
     {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16,
         bron: 'Kaart: Free Nautical Chart (freenauticalchart.net), CC0, gebaseerd op gegevens van Rijkswaterstaat en BSH'},
 ];
