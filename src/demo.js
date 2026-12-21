@@ -5,7 +5,7 @@ import {maakApi} from './pluginapi.js';
 const kaart = maakKaart({
     doel: 'kaart',
     tegels: 'kaart/fnc/{z}/{x}/{y}.png',
-    minzoom: 8, maxzoom: 14,
+    minzoom: 8, maxzoom: 16,
     midden: [5.25, 53.3], zoom: 11,
 });
 window.demoKaart = kaart;
