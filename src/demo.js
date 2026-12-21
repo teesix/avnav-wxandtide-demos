@@ -2,16 +2,16 @@
 import {maakKaart} from './kaart.js';
 import {maakApi, toast} from './pluginapi.js';
 
-// de kaarten; de eerste is de standaard (Leno, 21-12: PDOK)
+// de kaarten; de eerste is de standaard (Leno, 21-12: BRT gemodificeerd)
 const KAARTEN = [
-    {naam: 'PDOK', tegels: 'kaart/pdok/{z}/{x}/{y}.jpg', minzoom: 12, maxzoom: 16,
-        bron: 'Kaart: BRT Achtergrondkaart © Kadaster (via PDOK), CC BY 4.0, uitsnede'},
-    {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16,
-        bron: 'Kaart: Free Nautical Chart (freenauticalchart.net), CC0, gebaseerd op gegevens van Rijkswaterstaat en BSH'},
+    {naam: 'BRT gemodificeerd', tegels: 'kaart/pdok/{z}/{x}/{y}.jpg', minzoom: 12, maxzoom: 16, grens: [4.65855, 52.8839, 6.8647, 53.5583]},
+    {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16, grens: [4.4, 52.85, 7.212524, 53.7]},
 ];
+// beide kaarten in de balk onder het scherm, welke ook gekozen is (Leno, 21-12)
+const BRON = 'Kaarten: BRT gemodificeerd © Kadaster (via PDOK), CC BY 4.0; ook: Free Nautical Chart, OpenStreetMap, FNC NL (RWS), CC0';
 let huidigeKaart = KAARTEN[0];
 const kaart = maakKaart({doel: 'kaart', ...huidigeKaart, midden: [5.25, 53.3], zoom: 12});
-const toonBron = () => { document.getElementById('kaartBron').textContent = huidigeKaart.bron; };
+const toonBron = () => { document.getElementById('kaartBron').textContent = BRON; };
 toonBron();
 window.demoKaart = kaart;
 
@@ -76,16 +76,18 @@ document.addEventListener('click', (ev) => {
     const b = ev.target.closest('.buttonContainer.main .button, .MainActionDialog .listEntry');
     if (!b || WERKEND.some(n => b.classList.contains(n)) || [...b.classList].some(c => c.startsWith('rws-laag-') || c.startsWith('autohide-'))) return;
     if (b.classList.contains('bevroren')) return;
-    b.classList.remove('ontdooit'); b.classList.add('bevroren');
+    b.classList.remove('ontdooit', 'gescheurd'); b.classList.add('bevroren');
+    setTimeout(() => b.classList.add('gescheurd'), 500);
     setTimeout(() => toast(BEVRIES.tekst, BEVRIES.toastDuur), BEVRIES.melding);
-    setTimeout(() => { b.classList.replace('bevroren', 'ontdooit'); setTimeout(() => b.classList.remove('ontdooit'), 3000); }, BEVRIES.ontdooi);
+    setTimeout(() => { b.classList.replace('bevroren', 'ontdooit'); setTimeout(() => b.classList.remove('ontdooit', 'gescheurd'), 3000); }, BEVRIES.ontdooi);
 }, true);
 
 // de drie plugins, elk met een eigen API zoals AvNav die per plugin maakt
 // derde kolom: wat de plugin bij de start in zijn opslag vindt; vierde kolom: afwijkende widget-instellingen
 const plugins = [
-    // tijdbalk bijna doorzichtig (standaard 15 %)
-    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket, autoOphalen: true, autoVan: 0, autoTot: 24}, weergave: {barTransparency: 90}}, {}],
+    // tijdbalk bijna doorzichtig (standaard 15 %); strook van de verborgen tijdbalk is standaard onzichtbaar (0.3.19);
+    // diepgang 0,6 m (standaard 1,5 m)
+    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}, weergave: {barTransparency: 90, draft: 0.6}}, {}],
     // schaalbalk 3x zo lang (standaard 180 px)
     ['scalebar-double-uom', 'plugin/scalebar/', {}, {maxWidth: 540}],
     ['autohide-nav-widget-panels', 'plugin/autohide/', {}, {}],
@@ -93,17 +95,20 @@ const plugins = [
 for (const [naam, map, opslagStart, widgetStart] of plugins) {
     const basis = new URL(map, location.href).href;
     const mod = await import(basis + 'plugin.mjs');
-    // rws-laag: 'Fetch automatically' staat aan (hierboven); de plugin kijkt daarvoor elke minuut.
-    // In de demo de eerste keer niet een minuut wachten: de minuutcontrole draait ook direct na het laden.
-    const echteInterval = window.setInterval;
-    if (naam === 'rws-laag') window.setInterval = (fn, ms, ...r) => {
-        if (ms === 60e3) setTimeout(fn, 1000);
-        return echteInterval(fn, ms, ...r);
-    };
+    await mod.default(maakApi({kaart, pluginNaam: naam, basis, opslagStart, widgetStart}));
+}
+// data direct bij het openen: één keer 'Fetch now', zoals een gebruiker het in het RWS-paneel doet; het paneel
+// blijft daarbij onzichtbaar. 'Fetch automatically' blijft uit (Leno, 21-12).
+{
+    const verberg = document.createElement('style');
+    verberg.textContent = '.rwslPaneel{visibility:hidden!important}';
+    document.head.append(verberg);
     try {
-        await mod.default(maakApi({kaart, pluginNaam: naam, basis, opslagStart, widgetStart}));
+        document.querySelector('.button[class*="rwsInstel"]')?.click();
+        document.querySelector('.rwslPaneel [name=ophalen]')?.click();
+        document.querySelector('.rwslPaneel [name=sluit]')?.click();
     } finally {
-        window.setInterval = echteInterval;
+        verberg.remove();
     }
 }
 window.demoKlaar = true;

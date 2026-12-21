@@ -27,7 +27,7 @@ head="""<!DOCTYPE html>
 #bronnen a{color:#fff}</style>
 </head>
 """
-open('site/index.html','w').write(head+'<body style="display:block">'+b+'\n<div id="bronnen"><span id="kaartBron"></span> · Scherm: AvNav (MIT) · Niet voor navigatie · <a href="licenties/">Bronnen en licenties</a></div>\n<script type="module" src="demo.js"></script>\n</body></html>\n')
+open('site/index.html','w').write(head+'<body style="display:block">'+b+'\n<div id="bronnen"><span id="kaartBron"></span> · Scherm: AvNav (MIT) door Andreas Vogel (wellenvogel) · Niet voor navigatie · <a href="licenties/">Bronnen en licenties</a></div>\n<script type="module" src="demo.js"></script>\n</body></html>\n')
 # AvNav AlarmWidget.tsx r. 145: zonder actieve alarmen tekent AvNav de widget niet
 s=open('site/index.html').read()
 s,n=re.subn(r'<div class="widget   Alarm alarmWidget">.*?<span class="value"> </span></div></div></div></div>','',s,count=1); assert n==1

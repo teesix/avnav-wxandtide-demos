@@ -1,5 +1,5 @@
 /*
- * rws-laag 0.3.18
+ * rws-laag 0.3.19
  * AvNav-plugin: verwachte stroming en actuele diepte (RWS DCSM-FM via het loket) als laag op de kaart,
  * met een eigen tijdbalk. Proof of concept volgens FO RWS-laag v0.17.
  * Niet voor navigatie.
@@ -56,7 +56,7 @@ const WIDGET_PARAMS = {
     barLineWidth: {type: 'FLOAT', default: 1.5, list: [1, 4], displayName: 'time bar line width (px)', description: 'thickness of the hour ticks; day lines are twice as thick'},
     autoHide: {type: 'BOOLEAN', default: false, displayName: 'auto hide time bar', description: 'hide the time bar after a while without touching it; a long press on its place (light strip) brings it back, a short tap there works as usual on the map'},
     barAutoHide: {type: 'NUMBER', default: 30, list: [2, 600], displayName: 'auto hide after (s)', description: 'seconds without touching the time bar before it hides; switch auto hide on in the first RWS screen'},
-    stripTransparency: {type: 'NUMBER', default: 60, list: [0, 100], displayName: 'hidden time bar strip transparency (%)', description: 'the light strip left at the place of a hidden time bar; a long press on it brings the bar back. 100 = invisible, the long press still works'},
+    stripTransparency: {type: 'NUMBER', default: 100, list: [0, 100], displayName: 'hidden time bar strip transparency (%)', description: 'the light strip left at the place of a hidden time bar; a long press on it brings the bar back. 100 = invisible, the long press still works'},
     playSpeed: {type: 'SELECT', default: '30 min/s', list: ['15 min/s', '30 min/s', '1 h/s', '2 h/s'], displayName: 'playback speed', description: 'model time per real second; playback pauses while you move the map'},
 };
 const AUTO_MIN = 6, AUTO_MAX = 23; // nachtgrens van het loket (NACHT = 23-6)
@@ -711,7 +711,7 @@ export default async (api) => {
         if (wp.barSide === 'left') { balk.style.left = v.links + 'px'; balk.style.right = 'auto'; }
         else { balk.style.right = v.rechts + 'px'; balk.style.left = 'auto'; }
         for (const k of ['width', 'top', 'bottom', 'left', 'right']) terug.style[k] = balk.style[k];
-        terug.style.opacity = String(1 - (wp.stripTransparency ?? 60) / 100);
+        terug.style.opacity = String(1 - (wp.stripTransparency ?? 100) / 100);
         // het paneel aan de andere kant van de balk dan de knoppen
         if (wp.barSide === 'left') { paneel.style.left = (v.links + wp.barWidth + 8) + 'px'; paneel.style.right = 'auto'; }
         else { paneel.style.right = (v.rechts + wp.barWidth + 8) + 'px'; paneel.style.left = 'auto'; }
@@ -1019,7 +1019,7 @@ export default async (api) => {
         if (scherm === 'basis') {
             // eerste laag: bediening
             paneel.innerHTML = `
-          <div class="${CLS}PKop"><h3>RWS layer <span class="${CLS}Klein">0.3.18</span></h3><button name="instellingen" title="Settings">⚙</button></div>
+          <div class="${CLS}PKop"><h3>RWS layer <span class="${CLS}Klein">0.3.19</span></h3><button name="instellingen" title="Settings">⚙</button></div>
           <p class="${CLS}PStatus"></p>
           <div class="${CLS}Knoppen"><button name="ophalen">Fetch now</button><button name="sluit">Close</button></div>
           <label><input type="checkbox" data-wp="showCurrent" ${wp.showCurrent ? 'checked' : ''}> Current arrows</label>
@@ -1039,8 +1039,8 @@ export default async (api) => {
           <label><input type="checkbox" name="autoOphalen" ${inst.autoOphalen ? 'checked' : ''}> Fetch automatically (at most one run every
             <select name="autoPerUur">${opt([[3, '3'], [6, '6'], [12, '12']], inst.autoPerUur)}</select> hours)</label>
           <label>Fetch between <select name="autoVan">${opt(UREN.filter(([u]) => u >= AUTO_MIN && u < inst.autoTot), inst.autoVan)}</select> and <select name="autoTot">${opt(UREN.filter(([u]) => u > inst.autoVan && u <= AUTO_MAX), inst.autoTot)}</select><span class="${CLS}Uitleg">local time, between ${AUTO_MIN}:00 and ${AUTO_MAX}:00 (the server does not process new runs at night). Only when the screen was used in the last 24 hours</span></label>
-          <label><input type="checkbox" name="alleenWifi" ${inst.alleenWifi ? 'checked' : ''}> Wi-Fi only<span class="${CLS}Uitleg">automatic fetching only on Wi-Fi; Fetch now always works</span></label>
-          <label>Detail <select name="variant">${opt(varianten.map(v => [v.id, `${v.id.replace('-', ', ')}: ${(v.bytes / 1e6).toFixed(1)} MB per run, ${Math.round(v.bytes_uitgepakt / 1e6)} MB memory`]), inst.variant)}</select><span class="${CLS}Uitleg">grid for current and water level, and time step; finer means more download and memory. A new choice is made on the server first (a few minutes)</span></label>
+          <label><input type="checkbox" name="alleenWifi" ${inst.alleenWifi ? 'checked' : ''}> Wi-Fi only<span class="${CLS}Uitleg">automatic fetching only on Wi-Fi</span></label>
+          <label>Detail <select name="variant">${opt(varianten.map(v => [v.id, `${v.id.replace('-', ', ')}: ${(v.bytes / 1e6).toFixed(1)} MB per run, ${Math.round(v.bytes_uitgepakt / 1e6)} MB memory`]), inst.variant)}</select><span class="${CLS}Uitleg">grid for current and water level, and time step; finer means more download and memory.</span></label>
           <div class="${CLS}Waarschuwing" style="display:none">Needs a lot of memory; on an older tablet or a Raspberry Pi AvNav may become slow or fail to load the layer.</div>
           <label>Seabed <select name="bodem">${opt([['actueel', 'current'], ['vorige', 'previous version']], inst.bodem)}</select>
             <span class="${CLS}Klein">${bodem ? 'now: version ' + bodem.versie : ''}</span></label>
@@ -1144,7 +1144,7 @@ export default async (api) => {
     pasBalkAan();
     await laadUitOpslag();
     herteken();
-    log('0.3.18 geladen');
+    log('0.3.19 geladen');
     // AvNav roept dit aan bij het bijwerken of verwijderen van de plugin
     return () => {
         timers.forEach(clearInterval);
