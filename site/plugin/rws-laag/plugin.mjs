@@ -1,5 +1,5 @@
 /*
- * rws-laag 0.3.19
+ * rws-laag 0.3.20
  * AvNav-plugin: verwachte stroming en actuele diepte (RWS DCSM-FM via het loket) als laag op de kaart,
  * met een eigen tijdbalk. Proof of concept volgens FO RWS-laag v0.17.
  * Niet voor navigatie.
@@ -155,6 +155,8 @@ export default async (api) => {
 
     // toestand
     let run, bodem, tijd = Date.now(), realtime = true, afspelen;
+    // is er een vorige bodemversie op dit apparaat (anders is 'previous version' niet te kiezen)
+    let heeftVorige = false;
     let laatsteKaartBeweging = 0, vorigKaartBeeld = '', geenLaagSinds = 0, geenLaagGeduwd = false;
     let tekenFout = '';
     let status = '', serverRun, bezigTot, volgendeServer, vraagTot, gestartOp, gestartRun, laatsteStatus = 0, laatsteAutoOphalen = 0, wachtOpVariant;
@@ -215,6 +217,7 @@ export default async (api) => {
                 const v = st.index.varianten.find(x => x.id === st.variant);
                 if (v) await laadRun(st.index, v);
             }
+            heeftVorige = !!(st && st.bodemVorige);
             const versie = st && (inst.bodem === 'vorige' && st.bodemVorige ? st.bodemVorige : st.bodemActueel);
             if (versie) await laadBodem(versie);
             if (run) zetStatus('');
@@ -252,6 +255,7 @@ export default async (api) => {
             }
             stand.bodemActueel = bv.actueel;
             stand.bodemVorige = bv.vorige || undefined;
+            heeftVorige = !!stand.bodemVorige;
         }
     }
     // in slaapstand (niemand gebruikt het scherm) alleen nog de bodem bijhouden, hooguit eens per 6 uur
@@ -1019,7 +1023,7 @@ export default async (api) => {
         if (scherm === 'basis') {
             // eerste laag: bediening
             paneel.innerHTML = `
-          <div class="${CLS}PKop"><h3>RWS layer <span class="${CLS}Klein">0.3.19</span></h3><button name="instellingen" title="Settings">⚙</button></div>
+          <div class="${CLS}PKop"><h3>RWS layer <span class="${CLS}Klein">0.3.20</span></h3><button name="instellingen" title="Settings">⚙</button></div>
           <p class="${CLS}PStatus"></p>
           <div class="${CLS}Knoppen"><button name="ophalen">Fetch now</button><button name="sluit">Close</button></div>
           <label><input type="checkbox" data-wp="showCurrent" ${wp.showCurrent ? 'checked' : ''}> Current arrows</label>
@@ -1042,7 +1046,9 @@ export default async (api) => {
           <label><input type="checkbox" name="alleenWifi" ${inst.alleenWifi ? 'checked' : ''}> Wi-Fi only<span class="${CLS}Uitleg">automatic fetching only on Wi-Fi</span></label>
           <label>Detail <select name="variant">${opt(varianten.map(v => [v.id, `${v.id.replace('-', ', ')}: ${(v.bytes / 1e6).toFixed(1)} MB per run, ${Math.round(v.bytes_uitgepakt / 1e6)} MB memory`]), inst.variant)}</select><span class="${CLS}Uitleg">grid for current and water level, and time step; finer means more download and memory.</span></label>
           <div class="${CLS}Waarschuwing" style="display:none">Needs a lot of memory; on an older tablet or a Raspberry Pi AvNav may become slow or fail to load the layer.</div>
-          <label>Seabed <select name="bodem">${opt([['actueel', 'current'], ['vorige', 'previous version']], inst.bodem)}</select>
+          <label>Seabed <select name="bodem"><option value="actueel" ${inst.bodem !== 'vorige' || !heeftVorige ? 'selected' : ''}>current</option>${heeftVorige
+              ? `<option value="vorige" ${inst.bodem === 'vorige' ? 'selected' : ''}>previous version</option>`
+              : '<option value="vorige" disabled>no previous version</option>'}</select>
             <span class="${CLS}Klein">${bodem ? 'now: version ' + bodem.versie : ''}</span></label>
           <label>Server <input name="loket" value="${esc(inst.loket)}"><span class="${CLS}Uitleg">address of the RWS data service</span></label>
           <label>Fallback server <input name="fallback" value="${esc(inst.fallback)}" placeholder="(empty)"><span class="${CLS}Uitleg">used only when the server cannot be reached</span></label>
@@ -1103,6 +1109,7 @@ export default async (api) => {
                 if (!goed) { meldVeld(e, `not a web address (https://...); kept ${inst[n] || '(empty)'}`); e.value = inst[n] || ''; return; }
                 inst[n] = v; e.value = v;
             }
+            else if (n === 'bodem' && e.value === 'vorige' && !heeftVorige) { meldVeld(e, 'no previous version; kept current'); e.value = 'actueel'; return; }
             else if (n === 'sleutel') inst[n] = e.value.trim();
             else if (e.type === 'checkbox') inst[n] = e.checked;
             else if (e.type === 'number' || ['actueelTotDagen', 'autoPerUur', 'autoVan', 'autoTot'].includes(n)) inst[n] = Number(e.value);
@@ -1144,7 +1151,7 @@ export default async (api) => {
     pasBalkAan();
     await laadUitOpslag();
     herteken();
-    log('0.3.19 geladen');
+    log('0.3.20 geladen');
     // AvNav roept dit aan bij het bijwerken of verwijderen van de plugin
     return () => {
         timers.forEach(clearInterval);
