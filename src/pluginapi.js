@@ -53,7 +53,7 @@ export function toast(tekst, tijd) {
 // gedeelde store (zoals globalStore in AvNav) met luisteraars voor storeKeys van knoppen
 const store = {}, luisteraars = new Set();
 
-export function maakApi({kaart, pluginNaam, basis, opslagStart = {}}) {
+export function maakApi({kaart, pluginNaam, basis, opslagStart = {}, widgetStart = {}}) {
     const opslag = {...opslagStart};       // alleen in het geheugen: na herladen weer de standaardwaarden
     const addonCss = document.getElementById('avnav-addon-styles') || Object.assign(document.head.appendChild(document.createElement('style')), {id: 'avnav-addon-styles'});
     return {
@@ -69,6 +69,8 @@ export function maakApi({kaart, pluginNaam, basis, opslagStart = {}}) {
             if (w.type !== 'map') return;
             // de widget staat in de layout zoals hij na 'Add' in de layout-editor staat: met de standaardwaarden
             const props = Object.fromEntries(Object.entries(parameters || {}).filter(([, v]) => v && typeof v === 'object' && 'default' in v).map(([k, v]) => [k, v.default]));
+            // instellingen van de demo, zoals een gebruiker ze in de layout-editor zou wijzigen
+            Object.assign(props, widgetStart);
             const {uc, ref} = maakKaartContext(kaart);
             if (typeof w.initFunction === 'function') {
                 try { w.initFunction.call(uc, uc, props); } catch (e) { console.log('error in user init function for ' + w.name + ': ' + e); }

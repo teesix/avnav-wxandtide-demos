@@ -82,14 +82,17 @@ document.addEventListener('click', (ev) => {
 }, true);
 
 // de drie plugins, elk met een eigen API zoals AvNav die per plugin maakt
+// derde kolom: wat de plugin bij de start in zijn opslag vindt; vierde kolom: afwijkende widget-instellingen
 const plugins = [
-    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}}],
-    ['scalebar-double-uom', 'plugin/scalebar/', {}],
-    ['autohide-nav-widget-panels', 'plugin/autohide/', {}],
+    // tijdbalk bijna doorzichtig (standaard 15 %)
+    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}, weergave: {barTransparency: 90}}, {}],
+    // schaalbalk 3x zo lang (standaard 180 px)
+    ['scalebar-double-uom', 'plugin/scalebar/', {}, {maxWidth: 540}],
+    ['autohide-nav-widget-panels', 'plugin/autohide/', {}, {}],
 ];
-for (const [naam, map, opslagStart] of plugins) {
+for (const [naam, map, opslagStart, widgetStart] of plugins) {
     const basis = new URL(map, location.href).href;
     const mod = await import(basis + 'plugin.mjs');
-    await mod.default(maakApi({kaart, pluginNaam: naam, basis, opslagStart}));
+    await mod.default(maakApi({kaart, pluginNaam: naam, basis, opslagStart, widgetStart}));
 }
 window.demoKlaar = true;
