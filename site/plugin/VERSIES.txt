@@ -1,3 +1,3 @@
-rws-laag 0.3.17 (avnav-rws-data f1c386f)
+rws-laag 0.3.18 (avnav-rws-data 6de6a6b)
 scalebar v1.0.0 (43f3e23)
 autohide 1.1.0 (77235ab)
