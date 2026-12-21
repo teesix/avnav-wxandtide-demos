@@ -85,7 +85,7 @@ document.addEventListener('click', (ev) => {
 // derde kolom: wat de plugin bij de start in zijn opslag vindt; vierde kolom: afwijkende widget-instellingen
 const plugins = [
     // tijdbalk bijna doorzichtig (standaard 15 %)
-    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}, weergave: {barTransparency: 90}}, {}],
+    ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket, autoOphalen: true, autoVan: 0, autoTot: 24}, weergave: {barTransparency: 90}}, {}],
     // schaalbalk 3x zo lang (standaard 180 px)
     ['scalebar-double-uom', 'plugin/scalebar/', {}, {maxWidth: 540}],
     ['autohide-nav-widget-panels', 'plugin/autohide/', {}, {}],
@@ -93,6 +93,17 @@ const plugins = [
 for (const [naam, map, opslagStart, widgetStart] of plugins) {
     const basis = new URL(map, location.href).href;
     const mod = await import(basis + 'plugin.mjs');
-    await mod.default(maakApi({kaart, pluginNaam: naam, basis, opslagStart, widgetStart}));
+    // rws-laag: 'Fetch automatically' staat aan (hierboven); de plugin kijkt daarvoor elke minuut.
+    // In de demo de eerste keer niet een minuut wachten: de minuutcontrole draait ook direct na het laden.
+    const echteInterval = window.setInterval;
+    if (naam === 'rws-laag') window.setInterval = (fn, ms, ...r) => {
+        if (ms === 60e3) setTimeout(fn, 1000);
+        return echteInterval(fn, ms, ...r);
+    };
+    try {
+        await mod.default(maakApi({kaart, pluginNaam: naam, basis, opslagStart, widgetStart}));
+    } finally {
+        window.setInterval = echteInterval;
+    }
 }
 window.demoKlaar = true;
