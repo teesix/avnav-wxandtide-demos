@@ -19,6 +19,7 @@ head="""<!DOCTYPE html>
 <link href="avnav/avnav-style.css" rel="stylesheet">
 <link href="plugin/rws-laag/plugin.css" rel="stylesheet">
 <link href="plugin/autohide/plugin.css" rel="stylesheet">
+<link href="bevriezen.css" rel="stylesheet">
 <style>#kaart{position:absolute;inset:0}
 /* bronvermelding: één balkje onder het scherm (Leno, 21-12); het navigatiescherm eindigt erboven */
 #navpage{bottom:18px}

@@ -41,7 +41,7 @@ function knopStijl(button, name) {
 
 // AvNav components/Toast.tsx: één melding tegelijk onderaan in .app, weg na 15 s (keys.ts r. 497) of bij een tik
 let toastTimer;
-function toast(tekst, tijd) {
+export function toast(tekst, tijd) {
     const app = document.querySelector('.app');
     let t = app.querySelector(':scope > .toast');
     if (!t) { t = document.createElement('div'); t.className = 'toast '; t.addEventListener('click', () => t.remove()); app.appendChild(t); }
