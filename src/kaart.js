@@ -5,7 +5,7 @@ import OlView from 'ol/View.js';
 import TileLayer from 'ol/layer/Tile.js';
 import XYZ from 'ol/source/XYZ.js';
 import {defaults as interactionDefaults, MouseWheelZoom} from 'ol/interaction.js';
-import {fromLonLat, toLonLat} from 'ol/proj.js';
+import {fromLonLat, toLonLat, transformExtent} from 'ol/proj.js';
 import {Drawing} from './drawing.js';
 
 // AvNav viewer/map/mapholder.js r. 70-95: Context voor de aparte laag van de kaartwidgets
@@ -21,7 +21,12 @@ class Context {
     clear() { if (!this.context) return; this.context.canvas.width = this.width; }
 }
 
-export function maakKaart({doel, tegels, minzoom, maxzoom, midden, zoom}) {
+// uitzoomen mag verder dan de kaart gaat (Leno, 21-12): daaronder toont OpenLayers de tegels van het
+// laagste niveau van de kaart verkleind
+const VRIJ_UIT = 7;
+// alleen tegels binnen de uitsnede opvragen (grens: [west, zuid, oost, noord] uit de metadata van de mbtiles)
+const naarExtent = (grens) => grens ? transformExtent(grens, 'EPSG:4326', 'EPSG:3857') : undefined;
+export function maakKaart({doel, tegels, minzoom, maxzoom, grens, midden, zoom}) {
     const kaartWidgets = new Map();   // naam -> callback(drawing, center)
     let olmap;
     // omrekenen zoals AvNav mapholder.js (coordToPixel r. 476, pixelToCoord r. 485, pointToMap r. 1618, pointFromMap r. 1627)
@@ -39,14 +44,14 @@ export function maakKaart({doel, tegels, minzoom, maxzoom, midden, zoom}) {
     const interactions = interactionDefaults({altShiftDragRotate: false, pinchRotate: false, mouseWheelZoom: false});
     interactions.push(new MouseWheelZoom());
 
-    const laag = new TileLayer({source: new XYZ({url: tegels, minZoom: minzoom, maxZoom: maxzoom})});
+    const laag = new TileLayer({source: new XYZ({url: tegels, minZoom: minzoom, maxZoom: maxzoom}), extent: naarExtent(grens)});
     // AvNav mapholder.js r. 1094-1105 (controls leeg); kaartgrenzen hier op de demo afgestemd
     olmap = new OlMap({
         target: doel,
         layers: [laag],
         interactions,
         controls: [],
-        view: new OlView({center: fromLonLat(midden), zoom, minZoom: minzoom, maxZoom: maxzoom, constrainRotation: false}),
+        view: new OlView({center: fromLonLat(midden), zoom, minZoom: VRIJ_UIT, maxZoom: maxzoom, constrainRotation: false}),
     });
 
     // AvNav mapholder.js onPostCompose r. 1994-2018: kaartwidgets op een eigen laag, daarna op de kaart
@@ -75,12 +80,13 @@ export function maakKaart({doel, tegels, minzoom, maxzoom, midden, zoom}) {
         v.setZoom(z);
     }
 
-    // andere kaart: zelfde midden, zoom binnen de grenzen van de nieuwe kaart
+    // andere kaart: zelfde midden; alleen inzoomen is begrensd door de kaart
     function zetKaart(k) {
         laag.setSource(new XYZ({url: k.tegels, minZoom: k.minzoom, maxZoom: k.maxzoom}));
+        laag.setExtent(naarExtent(k.grens));
         const v = olmap.getView();
-        v.setMinZoom(k.minzoom); v.setMaxZoom(k.maxzoom);
-        v.setZoom(Math.min(k.maxzoom, Math.max(k.minzoom, v.getZoom())));
+        v.setMaxZoom(k.maxzoom);
+        v.setZoom(Math.min(k.maxzoom, v.getZoom()));
     }
 
     return {

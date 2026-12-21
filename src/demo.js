@@ -4,8 +4,8 @@ import {maakApi, toast} from './pluginapi.js';
 
 // de kaarten; de eerste is de standaard (Leno, 21-12: BRT gemodificeerd)
 const KAARTEN = [
-    {naam: 'BRT gemodificeerd', tegels: 'kaart/pdok/{z}/{x}/{y}.jpg', minzoom: 12, maxzoom: 16},
-    {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16},
+    {naam: 'BRT gemodificeerd', tegels: 'kaart/pdok/{z}/{x}/{y}.jpg', minzoom: 12, maxzoom: 16, grens: [4.65855, 52.8839, 6.8647, 53.5583]},
+    {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16, grens: [4.4, 52.85, 7.212524, 53.7]},
 ];
 // beide kaarten in de balk onder het scherm, welke ook gekozen is (Leno, 21-12)
 const BRON = 'Kaarten: BRT gemodificeerd © Kadaster (via PDOK), CC BY 4.0; ook: Free Nautical Chart, OpenStreetMap, FNC NL (RWS), CC0';
