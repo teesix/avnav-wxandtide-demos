@@ -2,12 +2,17 @@
 import {maakKaart} from './kaart.js';
 import {maakApi} from './pluginapi.js';
 
-const kaart = maakKaart({
-    doel: 'kaart',
-    tegels: 'kaart/fnc/{z}/{x}/{y}.png',
-    minzoom: 8, maxzoom: 16,
-    midden: [5.25, 53.3], zoom: 11,
-});
+// de kaarten; de eerste is de standaard (Leno, 21-12: PDOK)
+const KAARTEN = [
+    {naam: 'PDOK', tegels: 'kaart/pdok/{z}/{x}/{y}.jpg', minzoom: 12, maxzoom: 16,
+        bron: 'Kaart: PDOK'},
+    {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16,
+        bron: 'Kaart: Free Nautical Chart (freenauticalchart.net), CC0, gebaseerd op gegevens van Rijkswaterstaat en BSH'},
+];
+let huidigeKaart = KAARTEN[0];
+const kaart = maakKaart({doel: 'kaart', ...huidigeKaart, midden: [5.25, 53.3], zoom: 12});
+const toonBron = () => { document.getElementById('kaartBron').textContent = huidigeKaart.bron; };
+toonBron();
 window.demoKaart = kaart;
 
 // knoppen van AvNav: alleen zoomen werkt
@@ -30,6 +35,27 @@ window.fetch = async (url, opties = {}) => {
     }
     return echteFetch(url, opties);
 };
+
+// Charts: kiezen tussen de kaarten, in een venster zoals ChartSelectDialog van AvNav
+// (components/ChartsSelectDialog.tsx r. 180-210, ListItems.tsx r. 43-105, OverlayDialog.tsx r. 299-302)
+knop('NavSelectChart', () => {
+    if (document.querySelector('.overlay_cover_active')) return;
+    const anker = document.querySelector('#navpage .leftPart.dialogAnchor');
+    const cover = document.createElement('div');
+    cover.className = 'overlay_cover_active'; cover.style.zIndex = '120';
+    cover.innerHTML = '<div class="dialog ChartSelectDialog"><h3 class="dialogTitle">Select Chart</h3><div class="listContainer">' +
+        KAARTEN.map((k, i) => `<div class="noOverlays listEntry${k === huidigeKaart ? ' activeEntry' : ''} border" data-i="${i}">` +
+            `<div class="listSlot"><div class="iconFrame"><span class="icon Charts"></span></div></div>` +
+            `<div class="listMain listSlot"><div class="primary">${k.naam}</div></div></div>`).join('') +
+        '</div><div class="dialogButtons"><div class="button dialogButton DBCancel"><div class="iconFrame"><span class="icon Cancel"></span></div></div></div></div>';
+    anker.insertBefore(cover, anker.firstChild);
+    cover.addEventListener('click', (ev) => { if (ev.target === cover) cover.remove(); });
+    cover.querySelector('.DBCancel').addEventListener('click', () => cover.remove());
+    cover.querySelectorAll('.listEntry').forEach(e => e.addEventListener('click', () => {
+        huidigeKaart = KAARTEN[Number(e.dataset.i)];
+        kaart.zetKaart(huidigeKaart); toonBron(); cover.remove();
+    }));
+});
 
 // Tools: het venster 'Navigation tools' zoals in AvNav (vastgelegd in av/tools.html). Alleen de rij van autohide
 // doet iets (die zet de plugin er zelf in); Cancel of een tik naast het venster sluit het (OverlayDialog.tsx r. 48-52).
