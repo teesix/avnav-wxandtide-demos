@@ -1,5 +1,5 @@
 /*
- * rws-laag 0.3.18 - gegevenslaag (zonder AvNav, ook in Node te testen)
+ * rws-laag 0.3.19 - gegevenslaag (zonder AvNav, ook in Node te testen)
  * Leest de pakketten van het loket: index, stroming/waterstand en bodem.
  * Formaat: zie rwsdata/pakket.py (niet openbaar)
  * GPL-3.0-or-later

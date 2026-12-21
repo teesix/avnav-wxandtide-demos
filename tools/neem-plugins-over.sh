@@ -17,6 +17,9 @@ sed -i "s|^    loket: 'https://[^']*',|    loket: '',|" "$UIT/rws-laag/plugin.mj
 grep -q "^    loket: ''," "$UIT/rws-laag/plugin.mjs"
 sed -i 's|^ \* Formaat: zie rwsdata/pakket.py in https://github.com/teesix/avnav-rws-data$| * Formaat: zie rwsdata/pakket.py (niet openbaar)|' "$UIT/rws-laag/rwsdata.mjs"
 ! grep -q 'avnav-rws-data' "$UIT/rws-laag/rwsdata.mjs" "$UIT/rws-laag/plugin.mjs"
+# in de demo staan alle varianten al klaar: de zin over verwerken op de server klopt daar niet (Leno, 21-12)
+sed -i 's| A new choice is made on the server first (a few minutes)</span>|</span>|' "$UIT/rws-laag/plugin.mjs"
+! grep -q 'A new choice is made on the server' "$UIT/rws-laag/plugin.mjs"
 cp "$RWS/LICENSE" "$UIT/rws-laag/LICENSE"
 { sed "s/__WIDGET_NAME__/ScaleBar_km_m_nm_yd/g" "$SB/src/scalebar-core.js"; printf '\nexport default async (api) => {\n    registerScaleBar(api);\n};\n'; } > "$UIT/scalebar/plugin.mjs"
 cp "$SB/LICENSE" "$UIT/scalebar/LICENSE"

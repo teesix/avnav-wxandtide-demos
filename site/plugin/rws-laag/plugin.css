@@ -1,4 +1,4 @@
-/* rws-laag 0.3.18 */
+/* rws-laag 0.3.19 */
 .rwslBalk {
     position: fixed; top: 60px; bottom: 120px; right: 64px; width: 64px; z-index: 50;
     display: flex; flex-direction: column; gap: 4px;
