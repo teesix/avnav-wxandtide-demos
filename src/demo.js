@@ -8,7 +8,7 @@ const KAARTEN = [
     {naam: 'Free Nautical Chart', tegels: 'kaart/fnc/{z}/{x}/{y}.png', minzoom: 8, maxzoom: 16, grens: [4.4, 52.85, 7.212524, 53.7]},
 ];
 // beide kaarten in de balk onder het scherm, welke ook gekozen is (Leno, 21-12)
-const BRON = 'Kaarten: BRT gemodificeerd © Kadaster (via PDOK), CC BY 4.0; ook: Free Nautical Chart, FNC NL (RWS), CC0';
+const BRON = 'Kaarten: BRT gemodificeerd © Kadaster (via PDOK), CC BY 4.0, Free Nautical Chart, FNC NL (RWS), CC0';
 let huidigeKaart = KAARTEN[0];
 const kaart = maakKaart({doel: 'kaart', ...huidigeKaart, midden: [5.25, 53.3], zoom: 12});
 const toonBron = () => { document.getElementById('kaartBron').textContent = BRON; };
@@ -76,10 +76,14 @@ document.addEventListener('click', (ev) => {
     const b = ev.target.closest('.buttonContainer.main .button, .MainActionDialog .listEntry');
     if (!b || WERKEND.some(n => b.classList.contains(n)) || [...b.classList].some(c => c.startsWith('rws-laag-') || c.startsWith('autohide-'))) return;
     if (b.classList.contains('bevroren')) return;
-    b.classList.remove('ontdooit', 'gescheurd'); b.classList.add('bevroren');
-    setTimeout(() => b.classList.add('gescheurd'), 500);
+    // ijs in lagen: blauwe waas, wit met schilfertjes, scheuren (tijden in bevriezen.css; Leno 22-12)
+    b.classList.add('bevroren');
+    const ijs = document.createElement('span');
+    ijs.className = 'ijs';
+    ijs.innerHTML = '<i class="waas"></i><i class="wit"></i><i class="schilfers"></i><i class="scheur"></i>';
+    b.appendChild(ijs);
     setTimeout(() => toast(BEVRIES.tekst, BEVRIES.toastDuur), BEVRIES.melding);
-    setTimeout(() => { b.classList.replace('bevroren', 'ontdooit'); setTimeout(() => b.classList.remove('ontdooit', 'gescheurd'), 3000); }, BEVRIES.ontdooi);
+    setTimeout(() => { ijs.classList.add('ontdooit'); setTimeout(() => { ijs.remove(); b.classList.remove('bevroren'); }, 3000); }, BEVRIES.ontdooi);
 }, true);
 
 // de drie plugins, elk met een eigen API zoals AvNav die per plugin maakt
