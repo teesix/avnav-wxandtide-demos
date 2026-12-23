@@ -93,7 +93,7 @@ const plugins = [
     // diepgang 0,6 m (standaard 1,5 m)
     ['rws-laag', 'plugin/rws-laag/', {instellingen: {loket}, weergave: {barTransparency: 90, draft: 0.6}}, {}],
     // schaalbalk 3x zo lang (standaard 180 px)
-    ['scalebar-double-uom', 'plugin/scalebar/', {}, {maxWidth: 540}],
+    ['scalebar-double-uom', 'plugin/scalebar/', {}, {maxWidthUnit: '%', maxWidth: 35}],
     ['autohide-nav-widget-panels', 'plugin/autohide/', {}, {}],
 ];
 for (const [naam, map, opslagStart, widgetStart] of plugins) {
