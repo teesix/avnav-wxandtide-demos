@@ -1,3 +1,3 @@
 rws-laag 0.3.20 (avnav-rws-data 46a85f3)
-scalebar v1.0.0 (43f3e23)
+scalebar v1.1.0 (b0417a2)
 autohide 1.1.0 (77235ab)
