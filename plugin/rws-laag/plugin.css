@@ -1,0 +1,99 @@
+/* rws-laag 0.3.20 */
+.rwslBalk {
+    position: fixed; top: 60px; bottom: 120px; right: 64px; width: 64px; z-index: 50;
+    display: flex; flex-direction: column; gap: 4px;
+    font: 12px sans-serif; color: #102030;
+    pointer-events: none;
+}
+.rwslBalk > * { pointer-events: auto; }
+/* plek van de verborgen tijdbalk: een lichte strook, een tik haalt de balk terug */
+.rwslTerug { position: fixed; z-index: 50; background: rgba(255, 255, 255, 0.5); border: 1px dashed rgba(16, 32, 48, 0.8); border-radius: 4px; box-sizing: border-box; pointer-events: none; }
+.rwslKop { display: flex; flex-direction: column; gap: 3px; }
+.rwslKop button { width: 100%; box-sizing: border-box; }
+.rwslRij { display: flex; gap: 3px; }
+.rwslRij button { flex: 1; position: relative; }
+.rwslStip { position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; }
+.rwslGroen { background: #1aa34a; }
+.rwslOranje { background: #f08c00; }
+.rwslRood { background: #d62828; }
+.rwslPStatus { background: #eef3f8; border-radius: 4px; padding: 6px; margin: 4px 0 8px; font-size: 13px; }
+.rwslTijd b, .rwslTijd small { display: block; }
+.rwslTijd b { font-size: 13px; white-space: nowrap; }
+.rwslTijd small { font-size: 10px; color: #405060; white-space: nowrap; }
+.rwslKop button, .rwslKnoppen button, .rwslMelding button, .rwslPaneel button {
+    background: rgba(255, 255, 255, 0.92); border: 1px solid #8090a0; border-radius: 4px;
+    padding: 4px; font: inherit; color: inherit; cursor: pointer;
+}
+.rwslTijd.rwslRealtime { border-color: #1e5bd6; color: #1e5bd6; }
+.rwslSchaal {
+    position: relative; flex: 1; margin: 0; overflow: hidden;
+    background: rgba(255, 255, 255, var(--rwsl-alpha, 0.85)); border: 1px solid #8090a0; border-radius: 4px;
+    touch-action: none; cursor: ns-resize;
+}
+.rwslDag { position: absolute; left: 0; right: 0; border-top: calc(2 * var(--rwsl-lijn, 1.5px)) solid #304050; }
+.rwslDag span { position: absolute; left: 3px; top: 1px; font-size: 11px; font-weight: bold; color: #203040; }
+.rwslUur { position: absolute; right: 0; width: 8px; border-top: var(--rwsl-lijn, 1.5px) solid #708090; }
+.rwslUur6 { width: 18px; border-top-color: #405060; }
+.rwslUur6 span { position: absolute; right: 20px; top: -7px; font-size: 10px; color: #405060; }
+.rwslLijn { position: absolute; left: 0; right: 0; border-top: 4px solid #1e5bd6; margin-top: -2px; }
+.rwslStatus {
+    background: rgba(255, 255, 255, 0.92); border-radius: 4px; padding: 3px;
+    font-size: 11px; line-height: 1.25; max-height: 10em; overflow: hidden;
+}
+.rwslHint {
+    position: absolute; right: calc(100% + 8px); bottom: 40px; width: 240px;
+    background: #fff3c4; border: 1px solid #e0b000; border-radius: 4px; padding: 6px; font-size: 13px;
+}
+.rwslMelding {
+    position: fixed; top: 15vh; left: 50%; transform: translateX(-50%); width: min(520px, 70vw);
+    max-height: 70vh; overflow: auto; z-index: 70;
+    background: #fff; border: 1px solid #8090a0; border-radius: 6px; padding: 12px 14px;
+    font: 14px/1.4 sans-serif; color: #102030; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+.rwslMelding h3 { margin: 0 0 8px; }
+.rwslMelding a { color: #1e5bd6; word-break: break-all; }
+.rwslMelding .rwslKnoppen { justify-content: flex-end; }
+.rwslMelding button { flex: 0 0 auto; padding: 6px 18px; }
+.rwslKnoppen { display: flex; gap: 3px; }
+.rwslKnoppen button { flex: 1; }
+.rwslPaneel {
+    position: fixed; top: 50px; right: 172px; width: 340px; max-height: 80vh; overflow: auto; z-index: 60;
+    background: #fff; border: 1px solid #8090a0; border-radius: 6px; padding: 10px;
+    font: 13px sans-serif; color: #102030; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+.rwslPaneel h3 { margin: 0 0 6px; }
+.rwslPaneel label { display: block; margin: 12px 0; line-height: 1.5; }
+.rwslPaneel input[type=number] { width: 4em; }
+.rwslPaneel input:not([type]) { width: 100%; box-sizing: border-box; }
+.rwslKlein { font-size: 11px; color: #506070; margin: 2px 0; }
+.rwslWaarschuwing { background: #fff3c4; border: 1px solid #e0b000; padding: 4px; border-radius: 4px; font-size: 12px; }
+
+.rwslSleutel { display: flex; gap: 4px; margin-bottom: 6px; }
+.rwslSleutel input { flex: 1; min-width: 0; box-sizing: border-box; }
+.rwslSleutel button { flex: 0 0 auto; }
+.rwslPKop { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.rwslPKop h3 { margin: 0; flex: 1; }
+.rwslPKop button { font-size: 16px; padding: 4px 10px; }
+.rwslPaneel h4 { margin: 12px 0 4px; padding-top: 6px; border-top: 1px solid #c8d0d8; font-size: 13px; }
+.rwslPaneel input[type=number] { width: 5em; }
+.rwslPaneel input[type=color] { width: 3em; height: 1.8em; padding: 0; vertical-align: middle; }
+.rwslDiepgang input { width: 4.5em; }
+
+/* uitleg onder een instelling */
+.rwslUitleg { display: block; font-size: 11px; color: #5a6a7a; margin-top: 2px; line-height: 1.3; }
+/* invoervelden zoals AvNav: alleen een lijn eronder, bij invoer een omlijning van 2 px */
+.rwslPaneel input[type=number], .rwslPaneel input:not([type]), .rwslPaneel input[type=password], .rwslPaneel select {
+    font: inherit; border: none; border-bottom: 1px solid #8090a0; border-radius: 0; background: transparent;
+    height: 2em; margin: 2px 0; padding: 0 4px; outline: none; color: inherit;
+}
+.rwslPaneel input:focus, .rwslPaneel select:focus { outline: 2px solid #8090a0; outline-offset: 0; }
+
+/* alleen de achtergrond van de tijdbalk is (instelbaar) doorzichtig; schaal, tekst en knoppen niet */
+.rwslBalk .rwslKop button { background: rgba(255, 255, 255, var(--rwsl-alpha, 0.85)); }
+
+/* foute invoer */
+.rwslPaneel .rwslFout { border-bottom: 2px solid #d62828 !important; }
+.rwslFoutTekst { display: block; font-size: 11px; color: #d62828; margin-top: 2px; }
+
+/* huidige data onder het kopje Data */
+.rwslPaneel .rwslHuidig { margin: 4px 0 10px; font-size: 13px; }
