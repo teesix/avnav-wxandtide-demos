@@ -1,0 +1,1874 @@
+.button.MOB:after {
+  content: 'MOB';
+}
+.longText.button.MOB:after {
+  content: 'Person over board';
+}
+.button.Cancel:after {
+  content: 'Close';
+}
+.longText.button.Cancel:after {
+  content: 'Close page';
+}
+.button.Night:after {
+  content: 'Night';
+}
+.longText.button.Night:after {
+  content: 'Night/Day';
+}
+.button.RemoteChannel:after {
+  content: 'Remote';
+}
+.longText.button.RemoteChannel:after {
+  content: 'Remote control';
+}
+.button.FullScreen:after {
+  content: 'Full';
+}
+.longText.button.FullScreen:after {
+  content: 'Full screen';
+}
+.button.Split:after {
+  content: 'Split';
+}
+.longText.button.Split:after {
+  content: 'Split screen';
+}
+.button.ReloadUI:after {
+  content: 'Reload';
+}
+.longText.button.ReloadUI:after {
+  content: 'Reload UI';
+}
+.button.MainExit:after {
+  content: 'Exit';
+}
+.longText.button.MainExit:after {
+  content: 'Exit AvNav';
+}
+.button.AddonConfigAddOns:after {
+  content: 'Config';
+}
+.longText.button.AddonConfigAddOns:after {
+  content: 'Configure user apps';
+}
+.button.AddonConfigUser:after {
+  content: 'User';
+}
+.longText.button.AddonConfigUser:after {
+  content: 'Edit user files';
+}
+.button.AddonConfigImages:after {
+  content: 'Images';
+}
+.longText.button.AddonConfigImages:after {
+  content: 'Edit image files';
+}
+.button.AddonConfigPlus:after {
+  content: 'Add';
+}
+.longText.button.AddonConfigPlus:after {
+  content: 'Add user app';
+}
+.button.Back:after {
+  content: 'Back';
+}
+.longText.button.Back:after {
+  content: 'Back';
+}
+.button.ServerView:after {
+  content: 'Server';
+}
+.longText.button.ServerView:after {
+  content: 'Server settings';
+}
+.button.ShowSettings:after {
+  content: 'Display';
+}
+.longText.button.ShowSettings:after {
+  content: 'Display settings';
+}
+.button.Upload:after {
+  content: 'Upload';
+}
+.longText.button.Upload:after {
+  content: 'Upload file';
+}
+.button.Dim:after {
+  content: 'Dim';
+}
+.longText.button.Dim:after {
+  content: 'Dim backlight';
+}
+.button.AisNearest:after {
+  content: 'Nearest';
+}
+.longText.button.AisNearest:after {
+  content: 'Show nearest target';
+}
+.button.AisSort:after {
+  content: 'Sort';
+}
+.longText.button.AisSort:after {
+  content: 'Sort AIS targets';
+}
+.button.AisLock:after {
+  content: 'Pause';
+}
+.longText.button.AisLock:after {
+  content: 'Pause lsiting targets';
+}
+.button.AisSearch:after {
+  content: 'Search';
+}
+.longText.button.AisSearch:after {
+  content: 'Search AIS targets';
+}
+.button.AisItems:after {
+  content: 'Targets';
+}
+.longText.button.AisItems:after {
+  content: 'List AIS targets';
+}
+.button.AisInfoLocate:after {
+  content: 'Locate';
+}
+.longText.button.AisInfoLocate:after {
+  content: 'Center to target';
+}
+.button.AisInfoHide:after {
+  content: 'Hide';
+}
+.longText.button.AisInfoHide:after {
+  content: 'Hide target info';
+}
+.button.StatusAdd:after {
+  content: 'Add';
+}
+.longText.button.StatusAdd:after {
+  content: 'Add connection';
+}
+.button.ChartsView:after {
+  content: 'Charts';
+}
+.longText.button.ChartsView:after {
+  content: 'Select & upload charts';
+}
+.button.ImportsView:after {
+  content: 'Import';
+}
+.longText.button.ImportsView:after {
+  content: 'Import charts & overlays';
+}
+.button.OverlaysView:after {
+  content: 'Overlays';
+}
+.longText.button.OverlaysView:after {
+  content: 'Edit overlay files';
+}
+.button.WpLocate:after {
+  content: 'Locate';
+}
+.longText.button.WpLocate:after {
+  content: 'Center to wp';
+}
+.button.WpEdit:after {
+  content: 'Edit';
+}
+.longText.button.WpEdit:after {
+  content: 'Edit wp';
+}
+.button.WpNext:after {
+  content: 'Next';
+}
+.longText.button.WpNext:after {
+  content: 'Next wp';
+}
+.button.WpPrevious:after {
+  content: 'Previous';
+}
+.longText.button.WpPrevious:after {
+  content: 'Previous wp';
+}
+.button.NavSelectChart:after {
+  content: 'Charts';
+}
+.longText.button.NavSelectChart:after {
+  content: 'Select charts & overlays';
+}
+.button.ZoomIn:after {
+  content: 'Zoom';
+}
+.longText.button.ZoomIn:after {
+  content: 'Zoom in';
+}
+.button.ZoomOut:after {
+  content: 'Zoom';
+}
+.longText.button.ZoomOut:after {
+  content: 'Zoom out';
+}
+.button.NavAddAfter:after {
+  content: 'After';
+}
+.longText.button.NavAddAfter:after {
+  content: 'Add wp after selected';
+}
+.button.NavAdd:after {
+  content: 'Before';
+}
+.longText.button.NavAdd:after {
+  content: 'Add wp before selected';
+}
+.button.NavDelete:after {
+  content: 'Delete';
+}
+.longText.button.NavDelete:after {
+  content: 'Delete wp';
+}
+.button.NavToCenter:after {
+  content: 'Shift';
+}
+.longText.button.NavToCenter:after {
+  content: 'Shift wp to center';
+}
+.button.NavGoto:after {
+  content: 'Start';
+}
+.longText.button.NavGoto:after {
+  content: 'Start routing';
+}
+.button.NavNext:after {
+  content: 'Skip';
+}
+.longText.button.NavNext:after {
+  content: 'Skip current wp';
+}
+.button.WpGoto:after {
+  content: 'Start';
+}
+.longText.button.WpGoto:after {
+  content: 'Start wp routing';
+}
+.button.NavRestart:after {
+  content: 'Restart';
+}
+.longText.button.NavRestart:after {
+  content: 'Restart routing';
+}
+.button.WpRestart:after {
+  content: 'Restart';
+}
+.longText.button.WpRestart:after {
+  content: 'Restart wp routing';
+}
+.button.StopNav:after {
+  content: 'Stop';
+}
+.longText.button.StopNav:after {
+  content: 'Stop routing';
+}
+.button.StopWp:after {
+  content: 'Stop';
+}
+.longText.button.StopWp:after {
+  content: 'Stop routing';
+}
+.button.RouteMenu:after {
+  content: 'Edit';
+}
+.longText.button.RouteMenu:after {
+  content: 'Edit route';
+}
+.button.CenterAction:after {
+  content: 'Info';
+}
+.longText.button.CenterAction:after {
+  content: 'Info at Crosshair';
+}
+.button.AnchorWatch:after {
+  content: 'Anchor';
+}
+.longText.button.AnchorWatch:after {
+  content: 'Anchor watch';
+}
+.button.StopAnchorWatch:after {
+  content: 'Stop';
+}
+.longText.button.StopAnchorWatch:after {
+  content: 'Stop anchor watch';
+}
+.button.LockPos:after {
+  content: 'Follow';
+}
+.longText.button.LockPos:after {
+  content: 'Chart follows GPS';
+}
+.button.WpGoto:after {
+  content: 'Start';
+}
+.longText.button.WpGoto:after {
+  content: 'Start to wp';
+}
+.button.CourseUp:after {
+  content: 'Course';
+}
+.longText.button.CourseUp:after {
+  content: 'Course up / north up';
+}
+.button.ShowRoutePanel:after {
+  content: 'Route';
+}
+.longText.button.ShowRoutePanel:after {
+  content: 'Open route editor';
+}
+.button.GpsCenter:after {
+  content: 'GPS';
+}
+.longText.button.GpsCenter:after {
+  content: 'Center chart to GPS';
+}
+.button.NavActions:after {
+  content: 'Tools';
+}
+.longText.button.NavActions:after {
+  content: 'Show nav tools';
+}
+.button.ABShowWpButtons:after {
+  content: 'Wp';
+}
+.longText.button.ABShowWpButtons:after {
+  content: 'Show wp buttons';
+}
+.button.ABShowMeasure:after {
+  content: 'Measure';
+}
+.longText.button.ABShowMeasure:after {
+  content: 'Show measure buttons';
+}
+.button.Measure:after {
+  content: 'Start';
+}
+.longText.button.Measure:after {
+  content: 'Start measurement';
+}
+.button.MeasureAdd:after {
+  content: 'Add';
+}
+.longText.button.MeasureAdd:after {
+  content: 'Add measurement';
+}
+.button.MeasureOff:after {
+  content: 'Off';
+}
+.longText.button.MeasureOff:after {
+  content: 'Measurement off';
+}
+.button.ToRoute:after {
+  content: 'Route';
+}
+.longText.button.ToRoute:after {
+  content: 'To route';
+}
+.button.Gps1:after {
+  content: 'Dash 1';
+}
+.longText.button.Gps1:after {
+  content: 'Dashboard 1';
+}
+.button.Gps2:after {
+  content: 'Dash 2';
+}
+.longText.button.Gps2:after {
+  content: 'Dashboard 2';
+}
+.button.Gps3:after {
+  content: 'Dash 3';
+}
+.longText.button.Gps3:after {
+  content: 'Dashboard 3';
+}
+.button.Gps4:after {
+  content: 'Dash 4';
+}
+.longText.button.Gps4:after {
+  content: 'Dashboard 4';
+}
+.button.Gps5:after {
+  content: 'Dash 5';
+}
+.longText.button.Gps5:after {
+  content: 'Dashboard 5';
+}
+.button.Gps6:after {
+  content: 'Dash 6';
+}
+.longText.button.Gps6:after {
+  content: 'Dashboard 6';
+}
+.button.Gps7:after {
+  content: 'Dash 7';
+}
+.longText.button.Gps7:after {
+  content: 'Dashboard 7';
+}
+.button.Gps8:after {
+  content: 'Dash 8';
+}
+.longText.button.Gps8:after {
+  content: 'Dashboard 8';
+}
+.button.Gps9:after {
+  content: 'Dash 9';
+}
+.longText.button.Gps9:after {
+  content: 'Dashboard 9';
+}
+.button.Gps10:after {
+  content: 'Dash 10';
+}
+.longText.button.Gps10:after {
+  content: 'Dashboard 10';
+}
+.button.MainNav:after {
+  content: 'Menu';
+}
+.longText.button.MainNav:after {
+  content: 'Main menu';
+}
+.button.RouteAdd:after {
+  content: 'Add';
+}
+.longText.button.RouteAdd:after {
+  content: 'Add route';
+}
+.button.SyncRoutes:after {
+  content: 'Sync';
+}
+.longText.button.SyncRoutes:after {
+  content: 'Sync routes to server';
+}
+.button.Connected:after {
+  content: 'Connect';
+}
+.longText.button.Connected:after {
+  content: 'Connect to server';
+}
+.button.StoredRoutes:after {
+  content: 'List';
+}
+.longText.button.StoredRoutes:after {
+  content: 'Edit stored routes';
+}
+.button.MainInfo:after {
+  content: 'Info';
+}
+.longText.button.MainInfo:after {
+  content: 'App version & license';
+}
+.button.StatusAll:after {
+  content: 'Expand';
+}
+.longText.button.StatusAll:after {
+  content: 'List all handlers';
+}
+.button.StatusWpa:after {
+  content: 'Wifi';
+}
+.longText.button.StatusWpa:after {
+  content: 'Configure Wifi';
+}
+.button.StatusAddresses:after {
+  content: 'Net';
+}
+.longText.button.StatusAddresses:after {
+  content: 'Network addresses';
+}
+.button.StatusAndroid:after {
+  content: 'Android';
+}
+.longText.button.StatusAndroid:after {
+  content: 'Android settings';
+}
+.button.AndroidBrowser:after {
+  content: 'Browser';
+}
+.longText.button.AndroidBrowser:after {
+  content: 'Start external browser';
+}
+.button.StatusShutdown:after {
+  content: 'Halt';
+}
+.longText.button.StatusShutdown:after {
+  content: 'Shutdown server computer';
+}
+.button.StatusRestart:after {
+  content: 'Restart';
+}
+.longText.button.StatusRestart:after {
+  content: 'Restart AvNav server';
+}
+.button.StatusLog:after {
+  content: 'Log';
+}
+.longText.button.StatusLog:after {
+  content: 'AvNav log';
+}
+.button.StatusDebug:after {
+  content: 'Debug';
+}
+.longText.button.StatusDebug:after {
+  content: 'Enable debugging';
+}
+.button.SectionView:after {
+  content: 'Groups';
+}
+.longText.button.SectionView:after {
+  content: 'Settings groups';
+}
+.button.SettingsItems:after {
+  content: 'List';
+}
+.longText.button.SettingsItems:after {
+  content: 'List settings';
+}
+.button.SettingsDefaults:after {
+  content: 'Default';
+}
+.longText.button.SettingsDefaults:after {
+  content: 'Reset to default values';
+}
+.button.SettingsLoad:after {
+  content: 'Load';
+}
+.longText.button.SettingsLoad:after {
+  content: 'Load settings';
+}
+.button.SettingsSave:after {
+  content: 'Save';
+}
+.longText.button.SettingsSave:after {
+  content: 'Save settings';
+}
+.button.SettingsSplitReset:after {
+  content: 'Reset';
+}
+.longText.button.SettingsSplitReset:after {
+  content: 'Reset split settings';
+}
+.button.SettingsLayoutOff:after {
+  content: 'Remove';
+}
+.longText.button.SettingsLayoutOff:after {
+  content: 'Remove from layout';
+}
+.button.TrackItems:after {
+  content: 'List';
+}
+.longText.button.TrackItems:after {
+  content: 'Edit tracks / logs';
+}
+.button.Layout:after {
+  content: 'Layout';
+}
+.longText.button.Layout:after {
+  content: 'Select / edit layout';
+}
+.button.EditLayout:after {
+  content: 'Edit';
+}
+.longText.button.EditLayout:after {
+  content: 'Edit layout';
+}
+.button.EditPage:after {
+  content: 'Config';
+}
+.longText.button.EditPage:after {
+  content: 'Page layout config';
+}
+.button.LayoutFinished:after {
+  content: 'Finished';
+}
+.longText.button.LayoutFinished:after {
+  content: 'Finish layout';
+}
+.button.RevertLayout:after {
+  content: 'Undo';
+}
+.longText.button.RevertLayout:after {
+  content: 'Undo layout change';
+}
+.button.NavMapWidgets:after {
+  content: 'On Map';
+}
+.longText.button.NavMapWidgets:after {
+  content: 'Map widgets';
+}
+.button.Help:after {
+  content: 'Help';
+}
+.button.DefaultValue:after {
+  content: 'Default';
+}
+.longText.button.DefaultValue:after {
+  content: 'Default value';
+}
+.button.Edit:after {
+  content: 'Edit';
+}
+.longText.button.Edit:after {
+  content: 'Edit item';
+}
+.button.CreateFile:after {
+  content: 'New';
+}
+.longText.button.CreateFile:after {
+  content: 'Create file';
+}
+.button.Overflow:after {
+  content: 'More';
+}
+.longText.button.Overflow:after {
+  content: 'More buttons';
+}
+.dialogButton.DBOk:after {
+  content: 'Ok';
+}
+.dialogButton.DBCancel:after {
+  content: 'Cancel';
+}
+.dialogButton.DBDownload:after {
+  content: 'Download';
+}
+.dialogButton.DBRename:after {
+  content: 'Rename';
+}
+.dialogButton.DBDelete:after {
+  content: 'Delete';
+}
+.dialogButton.DBSaveAs:after {
+  content: 'Save as';
+}
+.dialogButton.DBSave:after {
+  content: 'Save';
+}
+.dialogButton.DBAdd:after {
+  content: 'Add';
+}
+.dialogButton.DBEnable:after {
+  content: 'Enable';
+}
+.dialogButton.DBDisable:after {
+  content: 'Disable';
+}
+.dialogButton.DBConnect:after {
+  content: 'Connect';
+}
+.dialogButton.DBIgnore:after {
+  content: 'Ignore';
+}
+.dialogButton.DBRemove:after {
+  content: 'Remove';
+}
+.dialogButton.DBReset:after {
+  content: 'Reset';
+}
+.dialogButton.DBClear:after {
+  content: 'Clear';
+}
+.dialogButton.DBNew:after {
+  content: 'New';
+}
+.dialogButton.DBCopy:after {
+  content: 'Copy';
+}
+.dialogButton.DBView:after {
+  content: 'View';
+}
+.dialogButton.DBInsertBefore:after {
+  content: 'Insert before';
+}
+.dialogButton.DBInsertAfter:after {
+  content: 'Insert after';
+}
+.dialogButton.DBReload:after {
+  content: 'Reload';
+}
+.dialogButton.DBDisable:after {
+  content: 'Disable';
+}
+.dialogButton.DBEmptyRoute:after {
+  content: 'Empty';
+}
+.dialogButton.DBInvertRoute:after {
+  content: 'Invert';
+}
+.dialogButton.DBRenumberRoute:after {
+  content: 'Renumber';
+}
+.dialogButton.DBNewRoute:after {
+  content: 'New';
+}
+.dialogButton.DBLoadRoute:after {
+  content: 'Load';
+}
+.dialogButton.DBRoutePoints:after {
+  content: 'Points';
+}
+.dialogButton.DBAnchorBoat:after {
+  content: 'Boat';
+}
+.longText.dialogButton.DBAnchorBoat:after {
+  content: 'at boat pos';
+}
+.dialogButton.DBAnchorCenter:after {
+  content: 'Center';
+}
+.longText.dialogButton.DBAnchorCenter:after {
+  content: 'at map center';
+}
+.dialogButton.DBShowOverlays:after {
+  content: 'Show overlays';
+}
+.dialogButton.DBHideOverlays:after {
+  content: 'Hide overlays';
+}
+.dialogButton.DBShowAllOverlays:after {
+  content: 'Show all';
+}
+.dialogButton.DBHideAllOverlays:after {
+  content: 'Hide all';
+}
+.dialogButton.DBAddSub:after {
+  content: 'Add sub';
+}
+.dialogButton.DBPreview:after {
+  content: 'Preview';
+}
+.dialogButton.DBBefore:after {
+  content: 'Before';
+}
+.dialogButton.DBAfter:after {
+  content: 'After';
+}
+.dialogButton.DBInsert:after {
+  content: 'Insert';
+}
+.dialogButton.DBUpdate:after {
+  content: 'Update';
+}
+.dialogButton.DBAccept:after {
+  content: 'Accept';
+}
+.dialogButton.DBStop:after {
+  content: 'Stop';
+}
+.dialogButton.DBRestart:after {
+  content: 'Restart';
+}
+.dialogButton.DBLog:after {
+  content: 'Log';
+}
+.dialogButton.DBPropose:after {
+  content: 'Propose';
+}
+.longText.dialogButton.DBPropose:after {
+  content: 'Propose new name';
+}
+.dialogButton.DBEditCss:after {
+  content: 'Edit CSS';
+}
+.dialogButton.DBDiscard:after {
+  content: 'Discard changes';
+}
+.dialogButton.DBAutoReload:after {
+  content: 'Auto';
+}
+.dialogButton.DBDisconnect:after {
+  content: 'Disconnect';
+}
+.dialogButton.DBEditLayout:after {
+  content: 'Edit';
+}
+.dialogButton.DBCompute:after {
+  content: 'Compute';
+}
+.dialogButton.DBOpen:after {
+  content: 'Open';
+}
+.dialogButton.DBScheme:after {
+  content: 'Scheme';
+}
+.dialogButton.DBOverlays:after {
+  content: 'Overlays';
+}
+.dialogButton.DBConfig:after {
+  content: 'Config';
+}
+.dialogButton.DBActivate:after {
+  content: 'Activate';
+}
+.dialogButton.DBUserApp:after {
+  content: 'User App';
+}
+.dialogButton.DBCurrent:after {
+  content: 'Current';
+}
+.dialogButton.DBFeatureNewRoute:after {
+  content: 'New route';
+}
+.dialogButton.DBCenter:after {
+  content: 'Center';
+}
+.dialogButton.DBCleanTrack:after {
+  content: 'Clean track';
+}
+.dialogButton.DBInfo:after {
+  content: 'Info';
+}
+.dialogButton.DBHide:after {
+  content: 'Hide';
+}
+.dialogButton.DBShow:after {
+  content: 'Show';
+}
+.dialogButton.DBInsertRouteBefore:after {
+  content: 'Route before';
+}
+.dialogButton.DBInsertRouteAfter:after {
+  content: 'Route after';
+}
+.dialogButton.DBStartRoute:after {
+  content: 'Start route';
+}
+.dialogButton.DBColor:after {
+  content: 'Color';
+}
+.PageRowFrame .listSlot.mmButton.MMnavpage:after {
+  content: 'Navigation';
+}
+.mmButton.MMnavpage.pageTitle:after {
+  content: 'Navigation';
+}
+.PageRowFrame .listSlot.mmButton.MMgpspage:after {
+  content: 'Dashboard';
+}
+.mmButton.MMgpspage.pageTitle:after {
+  content: 'Dashboard';
+}
+.PageRowFrame .listSlot.mmButton.MMaddonpage:after {
+  content: "User Apps";
+}
+.mmButton.MMaddonpage.pageTitle:after {
+  content: "User Apps";
+}
+.PageRowFrame .listSlot.mmButton.MMaispage:after {
+  content: 'AIS targets';
+}
+.mmButton.MMaispage.pageTitle:after {
+  content: 'AIS targets';
+}
+.PageRowFrame .listSlot.mmButton.MMaddresspage:after {
+  content: 'Connect Urls';
+}
+.mmButton.MMaddresspage.pageTitle:after {
+  content: 'Connect Urls';
+}
+.PageRowFrame .listSlot.mmButton.MMServerpage:after {
+  content: 'Server';
+}
+.mmButton.MMServerpage.pageTitle:after {
+  content: 'Server';
+}
+.PageRowFrame .listSlot.mmButton.MMinfopage:after {
+  content: 'Version and License';
+}
+.mmButton.MMinfopage.pageTitle:after {
+  content: 'Version and License';
+}
+.PageRowFrame .listSlot.mmButton.MMwpapage:after {
+  content: 'Configure Wifi Clients';
+}
+.mmButton.MMwpapage.pageTitle:after {
+  content: 'Configure Wifi Clients';
+}
+.PageRowFrame .listSlot.mmButton.MMsettingspage:after {
+  content: 'Display Settings';
+}
+.mmButton.MMsettingspage.pageTitle:after {
+  content: 'Display Settings';
+}
+.PageRowFrame .listSlot.mmButton.MMeditroutepage:after {
+  content: 'Route Editor';
+}
+.mmButton.MMeditroutepage.pageTitle:after {
+  content: 'Route Editor';
+}
+.PageRowFrame .listSlot.mmButton.MMwarningpage:after {
+  content: 'Initial Warning';
+}
+.mmButton.MMwarningpage.pageTitle:after {
+  content: 'Initial Warning';
+}
+.PageRowFrame .listSlot.mmButton.MMaddonconfigpage:after {
+  content: "CSS, JS, User Apps";
+}
+.mmButton.MMaddonconfigpage.pageTitle:after {
+  content: "CSS, JS, User Apps";
+}
+.PageRowFrame .listSlot.mmButton.MMchannelspage:after {
+  content: "Connections/Devices";
+}
+.mmButton.MMchannelspage.pageTitle:after {
+  content: "Connections/Devices";
+}
+.PageRowFrame .listSlot.mmButton.MMroutepage:after {
+  content: 'Routes';
+}
+.mmButton.MMroutepage.pageTitle:after {
+  content: 'Routes';
+}
+.PageRowFrame .listSlot.mmButton.MMtrackspage:after {
+  content: "Tracks/NMEALogs";
+}
+.mmButton.MMtrackspage.pageTitle:after {
+  content: "Tracks/NMEALogs";
+}
+.PageRowFrame .listSlot.mmButton.MMaiscfgpage:after {
+  content: "AIS";
+}
+.mmButton.MMaiscfgpage.pageTitle:after {
+  content: "AIS";
+}
+.PageRowFrame .listSlot.mmButton.MMlayoutspage:after {
+  content: "Layouts";
+}
+.mmButton.MMlayoutspage.pageTitle:after {
+  content: "Layouts";
+}
+.PageRowFrame .listSlot.mmButton.MMchartspage:after {
+  content: "Charts/Overlays";
+}
+.mmButton.MMchartspage.pageTitle:after {
+  content: "Charts/Overlays";
+}
+.PageRowFrame .listSlot.mmButton.MMpluginspage:after {
+  content: "Plugins";
+}
+.mmButton.MMpluginspage.pageTitle:after {
+  content: "Plugins";
+}
+.PageRowFrame .listSlot.mmButton.MMremotepage:after {
+  content: "Remote Control";
+}
+.mmButton.MMremotepage.pageTitle:after {
+  content: "Remote Control";
+}
+.PageRowFrame .listSlot.mmButton.MMloading:after {
+  content: 'AvNav is loading';
+}
+.mmButton.MMloading.pageTitle:after {
+  content: 'AvNav is loading';
+}
+.PageRowFrame .listSlot.mmButton.MMactions:after {
+  content: 'Actions';
+}
+.mmButton.MMactions.pageTitle:after {
+  content: 'Actions';
+}
+
+:root {
+  --avnav-font-family: Verdana, Arial, sans-serif;
+  --avnav-mono-font-family: monospace;
+  --avnav-filter-red: brightness(0) saturate(50%) invert(16%) sepia(98%) saturate(2000%) hue-rotate(353deg) brightness(94%) contrast(111%);
+  --avnav-filter-redlight: brightness(0) saturate(100%) invert(19%) sepia(99%) saturate(7468%) hue-rotate(360deg) brightness(117%) contrast(110%);
+  --avnav-filter-white: invert(100%) sepia(0%) saturate(1%) hue-rotate(156deg) brightness(102%) contrast(101%);
+  --avnav-fore-color-inv: white;
+  --avnav-fore-color: black;
+  --avnav-back-color: white;
+  --avnav-dialog-color: white;
+  --avnav-toast-color: #383838;
+  --avnav-main-color: #546E7A;
+  --avnav-second-color: #E6E6E6;
+  --avnav-attention-color: #C62828;
+  --avnav-select-color: #eae8e8;
+  --avnav-slide-color: rgba(0, 0, 255, 0.9);
+  --avnav-button-color: var(--avnav-second-color);
+  --avnav-button-filter: unset;
+  --avnav-button-filter-inv: brightness(0) saturate(100%) invert(90%) sepia(93%) saturate(27%) hue-rotate(196deg) brightness(107%) contrast(100%);
+  --avnav-border-color: #acacac;
+  --avnav-active-color: #1DE9B6;
+  --avnav-night-opacity: 1;
+  --avnav-headline-height: 4em;
+  --avnav-min-listitem-height: 45px;
+  --avnav-active-button-border-width: 4px;
+  --avnav-default-icon-size: 1.5em;
+  --avnav-widget-border-width: 2px;
+  --avnav-left-widgets-width: 8.8em;
+  --avnav-horizontal-widgets-height: 4.1em;
+  --avnav-widget-head-color: #E2DFDF;
+  --avnav-widget-color: var(--avnav-back-color);
+  --avnav-widget-fore-color: var(--avnav-fore-color);
+}
+.nightMode {
+  --avnav-fore-color: rgba(252, 11, 11, 0.6);
+  --avnav-fore-color-inv: rgba(252, 11, 11, 0.6);
+  --avnav-back-color: black;
+  --avnav-second-color: #5a5a5a;
+  --avnav-dialog-color: #282828;
+  --avnav-main-color: #282828;
+  --avnav-toast-color: rgba(56, 56, 56, 0.6);
+  --avnav-attention-color: rgba(198, 40, 40, 0.6);
+  --avnav-select-color: black;
+  --avnav-slide-color: rgba(255, 138, 128, 0.6);
+  --avnav-button-color: black;
+  --avnav-button-filter: var(--avnav-filter-red);
+  --avnav-button-filter-inv: var(--avnav-filter-red);
+  --avnav-border-color: rgba(252, 11, 11, 0.6);
+  --avnav-active-color: rgba(252, 11, 11, 0.6);
+  --avnav-night-opacity: 0.6;
+  --avnav-widget-head-color: rgba(50, 47, 47, 0.6);
+  --avnav-widget-color: var(--avnav-back-color);
+  --avnav-widget-fore-color: var(--avnav-fore-color);
+}
+.rowBase {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.icon.Empty {
+  dummy: 0;
+}
+.icon.AddOns {
+  background-image: url(images/default/addons.svg);
+}
+.icon-legacy .icon.AddOns {
+  background-image: url(images/legacy/apps.svg);
+}
+.icon.AddonConfigPlus {
+  background-image: url(images/default/addonconfigplus.svg);
+}
+.icon-legacy .icon.AddonConfigPlus {
+  background-image: url(images/legacy/ic_add.svg);
+}
+.icon.After {
+  background-image: url(images/default/after.svg);
+}
+.icon-legacy .icon.After {
+  background-image: url(images/legacy/navigate_next.svg);
+}
+.icon.AisInfoHide {
+  background-image: url(images/default/aisinfohide.svg);
+}
+.icon-legacy .icon.AisInfoHide {
+  background-image: url(images/legacy/ic_hide.svg);
+}
+.icon.AisNearest {
+  background-image: url(images/default/aisnearest.svg);
+}
+.icon-legacy .icon.AisNearest {
+  background-image: url(images/legacy/ais-nearest.svg);
+}
+.icon.Anchor {
+  background-image: url(images/default/anchor.svg);
+}
+.icon-legacy .icon.Anchor {
+  background-image: url(images/legacy/anchor.svg);
+}
+.icon.AnchorEnd {
+  background-image: url(images/default/anchor.svg);
+}
+.icon-legacy .icon.AnchorEnd {
+  background-image: url(images/legacy/anchor-end.svg);
+}
+.icon.Android {
+  background-image: url(images/default/android.svg);
+}
+.icon-legacy .icon.Android {
+  background-image: url(images/legacy/ic_android.svg);
+}
+.icon.Back {
+  background-image: url(images/default/back.svg);
+}
+.icon-legacy .icon.Back {
+  background-image: url(images/legacy/ic_arrow_back.svg);
+}
+.icon.Before {
+  background-image: url(images/default/before.svg);
+}
+.icon-legacy .icon.Before {
+  background-image: url(images/legacy/navigate_before.svg);
+}
+.icon.Boat {
+  background-image: url(images/default/boat.svg);
+}
+.icon-legacy .icon.Boat {
+  background-image: url(images/legacy/boat.svg);
+}
+.icon.Browser {
+  background-image: url(images/default/browser.svg);
+}
+.icon-legacy .icon.Browser {
+  background-image: url(images/legacy/internet-web-browser.svg);
+}
+.icon.Cancel {
+  background-image: url(images/default/cancel.svg);
+}
+.icon-legacy .icon.Cancel {
+  background-image: url(images/legacy/ic_clear.svg);
+}
+.icon.Center {
+  background-image: url(images/default/center.svg);
+}
+.icon-legacy .icon.Center {
+  background-image: url(images/legacy/center.svg);
+}
+.icon.CenterAction {
+  background-image: url(images/default/centeraction3.svg);
+}
+.icon-legacy .icon.CenterAction {
+  background-image: url(images/legacy/center-action.svg);
+}
+.icon.ChartScheme {
+  background-image: url(images/default/chartscheme.svg);
+}
+.icon-legacy .icon.ChartScheme {
+  background-image: url(images/legacy/table_convert.svg);
+}
+.icon.Charts {
+  background-image: url(images/default/charts.svg);
+}
+.icon-legacy .icon.Charts {
+  background-image: url(images/legacy/map2.svg);
+}
+.icon.Checked {
+  background-image: url(images/default/checked.svg);
+}
+.icon-legacy .icon.Checked {
+  background-image: url(images/legacy/checkbox-marked-outline.svg);
+}
+.icon.Connect {
+  background-image: url(images/default/connect.svg);
+}
+.icon-legacy .icon.Connect {
+  background-image: url(images/legacy/plug.svg);
+}
+.icon.Connected {
+  background-image: url(images/default/connect.svg);
+}
+.icon-legacy .icon.Connected {
+  background-image: url(images/legacy/plug.svg);
+}
+.icon.Copy {
+  background-image: url(images/default/copy.svg);
+}
+.icon-legacy .icon.Copy {
+  background-image: url(images/legacy/content_copy.svg);
+}
+.icon.CourseUp {
+  background-image: url(images/default/courseup.svg);
+}
+.icon-legacy .icon.CourseUp {
+  background-image: url(images/legacy/compass.svg);
+}
+.icon.Color {
+  background-image: url(images/legacy/palette.svg);
+}
+.icon.Debug {
+  background-image: url(images/default/debug.svg);
+}
+.icon-legacy .icon.Debug {
+  background-image: url(images/legacy/bug_report.svg);
+}
+.icon.Delete {
+  background-image: url(images/default/delete.svg);
+}
+.icon-legacy .icon.Delete {
+  background-image: url(images/legacy/ic_delete.svg);
+}
+.icon.Dim {
+  background-image: url(images/default/dim.svg);
+}
+.icon-legacy .icon.Dim {
+  background-image: url(images/legacy/brightness_low.svg);
+}
+.icon.Disable {
+  background-image: url(images/default/disable.svg);
+}
+.icon-legacy .icon.Disable {
+  background-image: url(images/legacy/ic_hide.svg);
+}
+.icon.Disconnect {
+  background-image: url(images/default/disconnect.svg);
+}
+.icon-legacy .icon.Disconnect {
+  background-image: url(images/legacy/plug-disconnect.svg);
+}
+.icon.Download {
+  background-image: url(images/default/download.svg);
+}
+.icon-legacy .icon.Download {
+  background-image: url(images/legacy/ic_file_download.svg);
+}
+.icon.Edit {
+  background-image: url(images/default/edit.svg);
+}
+.icon-legacy .icon.Edit {
+  background-image: url(images/legacy/ic_edit.svg);
+}
+.icon.EditPage {
+  background-image: url(images/default/editpage.svg);
+}
+.icon-legacy .icon.EditPage {
+  background-image: url(images/legacy/tune.svg);
+}
+.icon.EmptyRoute {
+  background-image: url(images/default/emptyroute.svg);
+}
+.icon-legacy .icon.EmptyRoute {
+  background-image: url(images/legacy/delete_sweep.svg);
+}
+.icon.Expand {
+  background-image: url(images/default/expand.svg);
+}
+.icon-legacy .icon.Expand {
+  background-image: url(images/legacy/expand-all.svg);
+}
+.icon.FullScreen {
+  background-image: url(images/default/fullscreen.svg);
+}
+.icon-legacy .icon.FullScreen {
+  background-image: url(images/legacy/fullscreen.svg);
+}
+.icon.Help {
+  background-image: url(images/default/help.svg);
+}
+.icon-legacy .icon.Help {
+  background-image: url(images/legacy/ic_help_outline.svg);
+}
+.icon.Hide {
+  background-image: url(images/default/hide.svg);
+}
+.icon-legacy .icon.Hide {
+  background-image: url(images/legacy/visibility_off.svg);
+}
+.icon.HideOverlays {
+  background-image: url(images/default/hideoverlays.svg);
+}
+.icon-legacy .icon.HideOverlays {
+  background-image: url(images/legacy/layers-black-off.svg);
+}
+.icon.ITDirectory {
+  background-image: url(images/default/itdirectory.svg);
+}
+.icon-legacy .icon.ITDirectory {
+  background-image: url(images/legacy/folder_shared.svg);
+}
+.icon.ITHtml {
+  background-image: url(images/default/ithtml.svg);
+}
+.icon-legacy .icon.ITHtml {
+  background-image: url(images/legacy/internet-web-browser.svg);
+}
+.icon.ITOther {
+  background-image: url(images/default/itother.svg);
+}
+.icon-legacy .icon.ITOther {
+  background-image: url(images/legacy/draft.svg);
+}
+.icon.ITServer {
+  background-image: url(images/default/connect.svg);
+}
+.icon-legacy .icon.ITServer {
+  background-image: url(images/legacy/plug.svg);
+}
+.icon.ITText {
+  background-image: url(images/default/ittext.svg);
+}
+.icon-legacy .icon.ITText {
+  background-image: url(images/legacy/ic_text_snippet.svg);
+}
+.icon.ITUserSpecial {
+  background-image: url(images/default/ituserspecial.svg);
+}
+.icon-legacy .icon.ITUserSpecial {
+  background-image: url(images/legacy/ic_settings.svg);
+}
+.icon.Images {
+  background-image: url(images/default/images.svg);
+}
+.icon-legacy .icon.Images {
+  background-image: url(images/legacy/image-icon.svg);
+}
+.icon.Imports {
+  background-image: url(images/default/imports.svg);
+}
+.icon-legacy .icon.Imports {
+  background-image: url(images/legacy/swap_horiz.svg);
+}
+.icon.Info {
+  background-image: url(images/default/info.svg);
+}
+.icon-legacy .icon.Info {
+  background-image: url(images/legacy/ic_info.svg);
+}
+.icon.InvertRoute {
+  background-image: url(images/default/invertroute.svg);
+}
+.icon-legacy .icon.InvertRoute {
+  background-image: url(images/legacy/invertroute.svg);
+}
+.icon.Items {
+  background-image: url(images/default/items.svg);
+}
+.icon-legacy .icon.Items {
+  background-image: url(images/legacy/list.svg);
+}
+.icon.JSChanged {
+  background-image: url(images/default/jschanged.svg);
+}
+.icon-legacy .icon.JSChanged {
+  background-image: url(images/legacy/javascript.svg);
+}
+.icon.Layout {
+  background-image: url(images/default/layout.svg);
+}
+.icon-legacy .icon.Layout {
+  background-image: url(images/legacy/ballot.svg);
+}
+.icon.LayoutOff {
+  background-image: url(images/default/layoutoff.svg);
+}
+.icon-legacy .icon.LayoutOff {
+  background-image: url(images/legacy/ballot-off.svg);
+}
+.icon.Left {
+  background-image: url(images/default/left.svg);
+}
+.icon-legacy .icon.Left {
+  background-image: url(images/legacy/navigate_before.svg);
+}
+.icon.Lock {
+  background-image: url(images/default/aislock.svg);
+}
+.icon-legacy .icon.Lock {
+  background-image: url(images/legacy/update_disabled.svg);
+}
+.icon.LockPos {
+  background-image: url(images/default/boat.svg);
+}
+.icon-legacy .icon.LockPos {
+  background-image: url(images/legacy/boat.svg);
+}
+.icon.Log {
+  background-image: url(images/default/serverlog.svg);
+}
+.icon-legacy .icon.Log {
+  background-image: url(images/legacy/ic_text_snippet.svg);
+}
+.icon.MNCatNav {
+  background-image: url(images/default/boat.svg);
+}
+.icon-legacy .icon.MNCatNav {
+  background-image: url(images/legacy/boat.svg);
+}
+.icon.MNCatSet {
+  background-image: url(images/default/mncatset.svg);
+}
+.icon-legacy .icon.MNCatSet {
+  background-image: url(images/legacy/build.svg);
+}
+.icon.MNCollapsed {
+  background-image: url(images/default/mncollapsed.svg);
+}
+.icon-legacy .icon.MNCollapsed {
+  background-image: url(images/legacy/mncollapsed.svg);
+}
+.icon.MNExpanded {
+  background-image: url(images/default/mnexpanded.svg);
+}
+.icon-legacy .icon.MNExpanded {
+  background-image: url(images/legacy/mnexpanded.svg);
+}
+.icon.MOB {
+  background-image: url(images/default/mob.svg);
+}
+.icon-legacy .icon.MOB {
+  background-image: url(images/legacy/drowning.svg);
+}
+.icon.MainNav {
+  background-image: url(images/default/mainnav.svg);
+}
+.icon-legacy .icon.MainNav {
+  background-image: url(images/legacy/menu.svg);
+}
+.icon.Measure {
+  background-image: url(images/default/measure.svg);
+}
+.icon-legacy .icon.Measure {
+  background-image: url(images/legacy/straighten.svg);
+}
+.icon.MeasureAdd {
+  background-image: url(images/default/measureadd.svg);
+}
+.icon-legacy .icon.MeasureAdd {
+  background-image: url(images/legacy/straighten-add.svg);
+}
+.icon.MeasureFlag {
+  background-image: url(images/default/measureflag.svg);
+}
+.icon-legacy .icon.MeasureFlag {
+  background-image: url(images/legacy/outlined_flag.svg);
+}
+.icon.MeasureOff {
+  background-image: url(images/default/measureoff.svg);
+}
+.icon-legacy .icon.MeasureOff {
+  background-image: url(images/legacy/straighten-off.svg);
+}
+.icon.More {
+  background-image: url(images/default/more.svg);
+}
+.icon-legacy .icon.More {
+  background-image: url(images/legacy/ic_chevron_right.svg);
+}
+.icon.NavAdd {
+  background-image: url(images/default/navadd.svg);
+}
+.icon-legacy .icon.NavAdd {
+  background-image: url(images/legacy/wpplus.svg);
+}
+.icon.NavAddAfter {
+  background-image: url(images/default/navaddafter.svg);
+}
+.icon-legacy .icon.NavAddAfter {
+  background-image: url(images/legacy/wpplus-after.svg);
+}
+.icon.NavDelete {
+  background-image: url(images/default/navdelete.svg);
+}
+.icon-legacy .icon.NavDelete {
+  background-image: url(images/legacy/wpminus.svg);
+}
+.icon.NavGoto {
+  background-image: url(images/default/navgoto.svg);
+}
+.icon-legacy .icon.NavGoto {
+  background-image: url(images/legacy/wpgoto.svg);
+}
+.icon.NavMapWidgets {
+  background-image: url(images/default/navmapwidgets.svg);
+}
+.icon-legacy .icon.NavMapWidgets {
+  background-image: url(images/legacy/assistant_nav.svg);
+}
+.icon.NavNext {
+  background-image: url(images/default/navnext.svg);
+}
+.icon-legacy .icon.NavNext {
+  background-image: url(images/legacy/nextwp.svg);
+}
+.icon.NavStop {
+  background-image: url(images/default/navstop.svg);
+}
+.icon-legacy .icon.NavStop {
+  background-image: url(images/legacy/stop-nav.svg);
+}
+.icon.NavToCenter {
+  background-image: url(images/default/navtocenter.svg);
+}
+.icon-legacy .icon.NavToCenter {
+  background-image: url(images/legacy/center.svg);
+}
+.icon.Navigation {
+  background-image: url(images/default/navactions.svg);
+}
+.icon-legacy .icon.Navigation {
+  background-image: url(images/legacy/navigation.svg);
+}
+.icon.Night {
+  background-image: url(images/default/night.svg);
+}
+.icon-legacy .icon.Night {
+  background-image: url(images/legacy/night.svg);
+}
+.icon.Num1 {
+  background-image: url(images/default/num1.svg);
+}
+.icon-legacy .icon.Num1 {
+  background-image: url(images/legacy/num-1.svg);
+}
+.icon.Num10 {
+  background-image: url(images/default/num10.svg);
+}
+.icon-legacy .icon.Num10 {
+  background-image: url(images/legacy/num-10.svg);
+}
+.icon.Num2 {
+  background-image: url(images/default/num2.svg);
+}
+.icon-legacy .icon.Num2 {
+  background-image: url(images/legacy/num-2.svg);
+}
+.icon.Num3 {
+  background-image: url(images/default/num3.svg);
+}
+.icon-legacy .icon.Num3 {
+  background-image: url(images/legacy/num-3.svg);
+}
+.icon.Num4 {
+  background-image: url(images/default/num4.svg);
+}
+.icon-legacy .icon.Num4 {
+  background-image: url(images/legacy/num-4.svg);
+}
+.icon.Num5 {
+  background-image: url(images/default/num5.svg);
+}
+.icon-legacy .icon.Num5 {
+  background-image: url(images/legacy/num-5.svg);
+}
+.icon.Num6 {
+  background-image: url(images/default/num6.svg);
+}
+.icon-legacy .icon.Num6 {
+  background-image: url(images/legacy/num-6.svg);
+}
+.icon.Num7 {
+  background-image: url(images/default/num7.svg);
+}
+.icon-legacy .icon.Num7 {
+  background-image: url(images/legacy/num-7.svg);
+}
+.icon.Num8 {
+  background-image: url(images/default/num8.svg);
+}
+.icon-legacy .icon.Num8 {
+  background-image: url(images/legacy/num-8.svg);
+}
+.icon.Num9 {
+  background-image: url(images/default/num9.svg);
+}
+.icon-legacy .icon.Num9 {
+  background-image: url(images/legacy/num-9.svg);
+}
+.icon.Ok {
+  background-image: url(images/default/ok.svg);
+}
+.icon-legacy .icon.Ok {
+  background-image: url(images/legacy/ic_done.svg);
+}
+.icon.Open {
+  background-image: url(images/default/open.svg);
+}
+.icon-legacy .icon.Open {
+  background-image: url(images/legacy/ic_open.svg);
+}
+.icon.Overflow {
+  background-image: url(images/default/overflow.svg);
+}
+.icon-legacy .icon.Overflow {
+  background-image: url(images/legacy/more_left.svg);
+}
+.icon.Overlays {
+  background-image: url(images/default/overlays.svg);
+}
+.icon-legacy .icon.Overlays {
+  background-image: url(images/legacy/layers-black.svg);
+}
+.icon.Plugins {
+  background-image: url(images/default/plugins.svg);
+}
+.icon-legacy .icon.Plugins {
+  background-image: url(images/legacy/extension.svg);
+}
+.icon.Plus {
+  background-image: url(images/default/plus.svg);
+}
+.icon-legacy .icon.Plus {
+  background-image: url(images/legacy/ic_add.svg);
+}
+.icon.Propose {
+  background-image: url(images/default/propose.svg);
+}
+.icon-legacy .icon.Propose {
+  background-image: url(images/legacy/prompt_suggestion.svg);
+}
+.icon.QRCode {
+  background-image: url(images/default/qrcode.svg);
+}
+.icon-legacy .icon.QRCode {
+  background-image: url(images/legacy/qrcode.svg);
+}
+.icon.RadioChecked {
+  background-image: url(images/default/radiochecked.svg);
+}
+.icon-legacy .icon.RadioChecked {
+  background-image: url(images/legacy/radio_button_checked.svg);
+}
+.icon.RadioUnchecked {
+  background-image: url(images/default/radiounchecked.svg);
+}
+.icon-legacy .icon.RadioUnchecked {
+  background-image: url(images/legacy/radio_button_unchecked.svg);
+}
+.icon.Reload {
+  background-image: url(images/default/reload.svg);
+}
+.icon-legacy .icon.Reload {
+  background-image: url(images/legacy/ic_refresh.svg);
+}
+.icon.RemoteChannel {
+  background-image: url(images/default/remotechannel.svg);
+}
+.icon-legacy .icon.RemoteChannel {
+  background-image: url(images/legacy/settings_remote.svg);
+}
+.icon.RenumberRoute {
+  background-image: url(images/default/renumberroute.svg);
+}
+.icon-legacy .icon.RenumberRoute {
+  background-image: url(images/legacy/format_list_numbered.svg);
+}
+.icon.Reset {
+  background-image: url(images/default/default.svg);
+}
+.icon-legacy .icon.Reset {
+  background-image: url(images/legacy/ic_delete.svg);
+}
+.icon.Right {
+  background-image: url(images/default/right.svg);
+}
+.icon-legacy .icon.Right {
+  background-image: url(images/legacy/navigate_next.svg);
+}
+.icon.Route {
+  background-image: url(images/default/route.svg);
+}
+.icon-legacy .icon.Route {
+  background-image: url(images/legacy/route.svg);
+}
+.icon.RouteAdd {
+  background-image: url(images/default/routeadd.svg);
+}
+.icon-legacy .icon.RouteAdd {
+  background-image: url(images/legacy/ic_add.svg);
+}
+.icon.RouteMenu {
+  background-image: url(images/default/routemenu.svg);
+}
+.icon-legacy .icon.RouteMenu {
+  background-image: url(images/legacy/menu_open.svg);
+}
+.icon.Satellite {
+  background-image: url(images/default/satellite.svg);
+}
+.icon-legacy .icon.Satellite {
+  background-image: url(images/legacy/satellite-alt.svg);
+}
+.icon.Save {
+  background-image: url(images/default/save.svg);
+}
+.icon-legacy .icon.Save {
+  background-image: url(images/legacy/save.svg);
+}
+.icon.SaveAs {
+  background-image: url(images/default/saveas.svg);
+}
+.icon-legacy .icon.SaveAs {
+  background-image: url(images/legacy/content_copy.svg);
+}
+.icon.Search {
+  background-image: url(images/default/search.svg);
+}
+.icon-legacy .icon.Search {
+  background-image: url(images/legacy/search.svg);
+}
+.icon.Section {
+  background-image: url(images/default/section.svg);
+}
+.icon-legacy .icon.Section {
+  background-image: url(images/legacy/category.svg);
+}
+.icon.SelectChart {
+  background-image: url(images/default/selectchart.svg);
+}
+.icon-legacy .icon.SelectChart {
+  background-image: url(images/legacy/layers-black.svg);
+}
+.icon.Server {
+  background-image: url(images/default/server.svg);
+}
+.icon-legacy .icon.Server {
+  background-image: url(images/legacy/database.svg);
+}
+.icon.Settings {
+  background-image: url(images/default/settings.svg);
+}
+.icon-legacy .icon.Settings {
+  background-image: url(images/legacy/ic_settings.svg);
+}
+.icon.Shutdown {
+  background-image: url(images/default/shutdown.svg);
+}
+.icon-legacy .icon.Shutdown {
+  background-image: url(images/legacy/ic_power.svg);
+}
+.icon.Sort {
+  background-image: url(images/default/sort.svg);
+}
+.icon-legacy .icon.Sort {
+  background-image: url(images/legacy/sort.svg);
+}
+.icon.Split {
+  background-image: url(images/default/split.svg);
+}
+.icon-legacy .icon.Split {
+  background-image: url(images/legacy/vertical_split.svg);
+}
+.icon.SplitReset {
+  background-image: url(images/default/splitreset.svg);
+}
+.icon-legacy .icon.SplitReset {
+  background-image: url(images/legacy/reset_split.svg);
+}
+.icon.Start {
+  background-image: url(images/default/start.svg);
+}
+.icon-legacy .icon.Start {
+  background-image: url(images/legacy/play_arrow.svg);
+}
+.icon.StatusAdd {
+  background-image: url(images/default/statusadd.svg);
+}
+.icon-legacy .icon.StatusAdd {
+  background-image: url(images/legacy/ic_add.svg);
+}
+.icon.StatusRestart {
+  background-image: url(images/default/reboot.svg);
+}
+.icon-legacy .icon.StatusRestart {
+  background-image: url(images/legacy/ic_refresh.svg);
+}
+.icon.Stop {
+  background-image: url(images/default/stop.svg);
+}
+.icon-legacy .icon.Stop {
+  background-image: url(images/legacy/stop_circle.svg);
+}
+.icon.Sync {
+  background-image: url(images/default/sync.svg);
+}
+.icon-legacy .icon.Sync {
+  background-image: url(images/legacy/sync.svg);
+}
+.icon.Track {
+  background-image: url(images/default/track.svg);
+}
+.icon-legacy .icon.Track {
+  background-image: url(images/legacy/track.svg);
+}
+.icon.UnChecked {
+  background-image: url(images/default/unchecked.svg);
+}
+.icon-legacy .icon.UnChecked {
+  background-image: url(images/legacy/checkbox-blank-outline.svg);
+}
+.icon.Undo {
+  background-image: url(images/default/undo.svg);
+}
+.icon-legacy .icon.Undo {
+  background-image: url(images/legacy/ic_undo.svg);
+}
+.icon.Upload {
+  background-image: url(images/default/upload.svg);
+}
+.icon-legacy .icon.Upload {
+  background-image: url(images/legacy/ic_file_upload.svg);
+}
+.icon.User {
+  background-image: url(images/default/user.svg);
+}
+.icon-legacy .icon.User {
+  background-image: url(images/legacy/folder_shared.svg);
+}
+.icon.View {
+  background-image: url(images/default/view.svg);
+}
+.icon-legacy .icon.View {
+  background-image: url(images/legacy/visibility.svg);
+}
+.icon.Waypoint {
+  background-image: url(images/default/waypoint.svg);
+}
+.icon-legacy .icon.Waypoint {
+  background-image: url(images/legacy/waypoint.svg);
+}
+.icon.Wifi {
+  background-image: url(images/default/wifi.svg);
+}
+.icon-legacy .icon.Wifi {
+  background-image: url(images/legacy/wifi.svg);
+}
+.icon.WifiOff {
+  background-image: url(images/default/wifioff.svg);
+}
+.icon-legacy .icon.WifiOff {
+  background-image: url(images/legacy/wifi_off.svg);
+}
+.icon.WpGoto {
+  background-image: url(images/default/wpgoto.svg);
+}
+.icon-legacy .icon.WpGoto {
+  background-image: url(images/legacy/waypoint.svg);
+}
+.icon.WpLocate {
+  background-image: url(images/default/wplocate.svg);
+}
+.icon-legacy .icon.WpLocate {
+  background-image: url(images/legacy/center.svg);
+}
+.icon.WpNext {
+  background-image: url(images/default/wpnext.svg);
+}
+.icon-legacy .icon.WpNext {
+  background-image: url(images/legacy/ic_arrow_forward.svg);
+}
+.icon.WpPrevious {
+  background-image: url(images/default/wpprevious.svg);
+}
+.icon-legacy .icon.WpPrevious {
+  background-image: url(images/legacy/ic_arrow_back.svg);
+}
+.icon.WpRestart {
+  background-image: url(images/default/wprestart.svg);
+}
+.icon-legacy .icon.WpRestart {
+  background-image: url(images/legacy/wprestart.svg);
+}
+.icon.WpStop {
+  background-image: url(images/default/wpgotostop.svg);
+}
+.icon-legacy .icon.WpStop {
+  background-image: url(images/legacy/stop-wp.svg);
+}
+.icon.WpaConnect {
+  background-image: url(images/default/wpaconnect.svg);
+}
+.icon-legacy .icon.WpaConnect {
+  background-image: url(images/legacy/play_arrow.svg);
+}
+.icon.ZoomIn {
+  background-image: url(images/default/zoomin.svg);
+}
+.icon-legacy .icon.ZoomIn {
+  background-image: url(images/legacy/ic_zoom_in.svg);
+}
+.icon.ZoomOut {
+  background-image: url(images/default/zoomout.svg);
+}
+.icon-legacy .icon.ZoomOut {
+  background-image: url(images/legacy/ic_zoom_out.svg);
+}
+

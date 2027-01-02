@@ -1,0 +1,5 @@
+count.js van GoatCounter (https://www.goatcounter.com), ongewijzigd, ISC-licentie (zie de kop van het bestand).
+Bron: https://github.com/arp242/goatcounter/blob/master/public/count.js, opgehaald 23-12-2026.
+sha256: 792b7abd26c1fb6a e62906833e09a301 251e2641816e69e4 f95aba518f3fe3f0
+Zelf gehost volgens https://www.goatcounter.com/help/countjs-host, zodat er geen code van een andere website in de pagina draait.
+Alleen de telling gaat naar https://teesix.goatcounter.com/count. Blokkeert de browser dat, dan werkt de demo gewoon door.

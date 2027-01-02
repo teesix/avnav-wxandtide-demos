@@ -1,0 +1,30 @@
+{
+ "gebied": "wadden",
+ "actueel": "20261211",
+ "vorige": null,
+ "kandidaat": null,
+ "versies": [
+  {
+   "versie": "20261211",
+   "json": "wadden-v20261211-bodem.json",
+   "aangemaakt": "2026-12-11T08:07Z",
+   "meetjaar": {
+    "min": 1926,
+    "max": 2025,
+    "mediaan": 2022
+   },
+   "vrijgegeven": "2026-12-12T15:53Z"
+  }
+ ],
+ "bijgewerkt": "2026-12-12T15:53Z",
+ "volgende_controle": "2026-12-21T05:17Z",
+ "melding": {
+  "id": "bodem-wadden-20261211",
+  "soort": "bodem",
+  "gebied": "wadden",
+  "titel": "Nieuwe bodem in gebruik",
+  "tekst": "De bodem van de Waddenzee verschuift: platen groeien en geulen verleggen zich. Rijkswaterstaat meet elk jaar delen van het gebied opnieuw (de vaklodingen). Zodra er nieuwe metingen zijn, komt er een nieuwe bodemkaart voor de dieptelijnen. Bodem versie 20261211 is nu standaard. Problemen of vreemde dieptelijnen? Meld het via https://                     --in deze demo niet beschikbaar--. Er blijft maximaal 1 oudere versie beschikbaar; bij de volgende nieuwe bodem vervalt de oudste. Er wordt elke week gecontroleerd op nieuwe metingen.",
+  "vanaf": "2026-12-12T15:53Z"
+ },
+ "laatste_controle": "2026-12-14T22:43Z"
+}
